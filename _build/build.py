@@ -19,21 +19,26 @@ BOOK_COACH = "https://calendar.app.google/AQSuMFqLSSZbnqQTA"
 FK_TOOL = ROOT.parent / "Content-Master/tools/fk_grade.py"
 
 
-def btn(label, href):
+
+
+# ---------------------------------------------------------------- BUILDING BLOCKS
+# Every page is built from these. Each section is one idea, with a centred head.
+# Page skeleton (Copy Bank Building, Drive): problem-solution lead, myths busted,
+# founder story, offer introduction, two choice close. Each point is its own section.
+
+def btn(label, href, ghost=False):
     attrs = ' target="_blank" rel="noopener"' if "calendar.app.google" in href else ""
-    return f'<a class="btn" href="{href}"{attrs}>{label}</a>'
+    cls = "btn ghost" if ghost else "btn"
+    return f'<a class="{cls}" href="{href}"{attrs}>{label}</a>'
 
 
 def ps(*lines):
     return "".join(f"<p>{x}</p>" for x in lines)
 
 
-def sec(body, cls=""):
-    return f'<section class="sec {cls}"><div class="wrap">{body}</div></section>'
-
-
-def mid(body, cls=""):
-    return f'<section class="sec {cls}"><div class="mid prose">{body}</div></section>'
+def sec(body, cls="", id=""):
+    i = f' id="{id}"' if id else ""
+    return f'<section class="sec {cls}"{i}><div class="wrap">{body}</div></section>'
 
 
 def head(label, h2, sub=""):
@@ -45,6 +50,15 @@ def hero(pill, h1, sub, cta="", trust=()):
     t = '<div class="trustline">' + "".join(f"<span>{x}</span>" for x in trust) + "</div>" if trust else ""
     return (f'<section class="hero"><div class="wrap"><p class="pill">{pill}</p><h1>{h1}</h1>'
             f'<p class="sub">{sub}</p>{cta}{t}</div></section>')
+
+
+def lead_copy(*lines):
+    return f'<div class="lead-copy">{ps(*lines)}</div>'
+
+
+def action(button, line=""):
+    p = f"<p>{line}</p>" if line else ""
+    return f'<div class="action">{p}{button}</div>'
 
 
 LOGOS = [("img", "passion-mark.png", "Passion.io"), ("img", "moonlamp-wordmark.png", "The Original Moon Lamp"),
@@ -69,29 +83,38 @@ def logostrip():
     return f'<section class="logostrip"><div class="wrap"><span class="label">Brands I have worked with</span>{logos()}</div></section>'
 
 
-def stats(*items):
-    return '<div class="stats">' + "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in items) + "</div>"
+def trust():
+    return '<section class="trust"><div class="wrap"><h2><em>$4M+</em> in tracked revenue.</h2>' + logos() + "</div></section>"
 
 
-def shot(img, alt, cap=""):
+def stats(*items, four=False):
+    cls = "stats four" if four else "stats"
+    return f'<div class="{cls}">' + "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in items) + "</div>"
+
+
+def shot(img, alt, cap="", big=False):
     c = f"<figcaption>{cap}</figcaption>" if cap else ""
-    return f'<figure class="shot"><div class="frame"><img src="/images/proof/{img}" alt="{alt}" loading="lazy"></div>{c}</figure>'
+    cls = "shot big" if big else "shot"
+    return f'<figure class="{cls}"><div class="frame"><img src="/images/proof/{img}" alt="{alt}" loading="lazy"></div>{c}</figure>'
 
 
-def wall(*items, one=False):
-    cls = "wall one" if one else "wall"
-    return f'<div class="{cls}">' + "".join(shot(i, a) for i, a in items) + "</div>"
+def cards(*items, cols="three", numbered=False, mint=False):
+    out = ""
+    for i, (t, h, p) in enumerate(items, 1):
+        if numbered:
+            top = f'<span class="num">{i}</span>'
+        else:
+            top = f'<span class="tag">{t}</span>' if t else ""
+        out += f'<div class="card{" mint" if mint else ""}">{top}<h3>{h}</h3><p>{p}</p></div>'
+    return f'<div class="grid {cols}">{out}</div>'
 
 
-def wide(item):
-    return f'<div class="wide">{shot(*item)}</div>'
-
-
-def cards(*items, cols=""):
+def myths(*items):
     out = "".join(
-        f'<div class="card">{f"<span class=tag>{t}</span>" if t else ""}<h3>{h}</h3><p>{p}</p></div>'
-        for t, h, p in items)
-    return f'<div class="cards {cols}">{out}</div>'
+        f'<div class="card myth"><div><span class="m">Myth {i}</span><h3>&ldquo;{m}&rdquo;</h3></div>'
+        f'<div><span class="t">The truth</span><p>{t}</p></div></div>'
+        for i, (m, t) in enumerate(items, 1))
+    return f'<div class="myths">{out}</div>'
 
 
 def compare(old_title, old, new_title, new):
@@ -103,20 +126,21 @@ def compare(old_title, old, new_title, new):
 def bars(title, rows, note=""):
     top = max(v for _, v, _ in rows)
     out = "".join(
-        f'<div class="bar">{a}<i style="width:{max(round(v / top * 100), 26)}%">{t}</i></div>' for a, v, t in rows)
+        f'<div class="bar">{a}<i style="width:{max(round(v / top * 100), 28)}%">{t}</i></div>' for a, v, t in rows)
     n = f"<small>{note}</small>" if note else ""
     return f'<div class="chart"><h3>{title}</h3>{out}{n}</div>'
 
 
-def timeline(*items):
-    return '<div class="line">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in items) + "</div>"
+def steps(*items):
+    cls = "steps three" if len(items) == 3 else "steps"
+    return f'<div class="{cls}">' + "".join(f'<div class="step"><b>{a}</b><span>{b}</span></div>' for a, b in items) + "</div>"
 
 
 def faq(*items):
     out = ""
     for i, (q, a) in enumerate(items):
         out += f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>'
-    return f'<div class="faq mid">{out}</div>'
+    return f'<div class="faq">{out}</div>'
 
 
 def door(who, prob, go, href):
@@ -143,13 +167,57 @@ def case(href, pic, num, title, text, more="See the proof"):
     inner = f'{p}<div class="txt"><b>{num}</b><h3>{title}</h3><p>{text}</p>'
     if href:
         return f'<a class="case" href="{href}">{inner}<span class="more">{more}</span></div></a>'
-    return f'<div class="case">{inner}</div></div>'
+    return f'<div class="case">{inner}<span class="note">Summary only. Ask about it on a call.</span></div></div>'
+
+
+# Testimonials. Each quote is copied word for word from its screenshot.
+# The screenshot sits one tap away inside the card.
+TESTIMONIALS = {
+    "matt": ("Muddassir has been a key player in crafting some of passion.io's most impactful marketing campaigns. Whether it was the high-stakes urgency of our Black Friday email launch or the carefully timed sequences for our AI Coach waitlist, he consistently produced copy that impressed our marketing team.",
+             "Matthias Bellmann", "Founder, Passion.io. LinkedIn recommendation", "linkedin-matthias-passion-io.png", False),
+    "kit": ("HIRE HIM! Muddassir is one of the most intelligent and strategic humans I've ever worked with. He goes above and beyond to see his clients succeed.",
+            "Upwork client", "Email and funnel project in ConvertKit", "upwork-convertkit.png", True),
+    "brain": ("Muddassir is absolutely fantastic! He is a hidden gem. So much thought went into this project, it was very refreshing to work with someone who thought like a marketer, about the customers needs, wants, pains and fears and incorporated all of that into the copy.",
+              "Upwork client", "Facebook ads project", "upwork-fb-ads-brainhive.png", True),
+    "strat": ("Muddassir is an experienced marketer who shared valuable strategic insights for my business. I recommend working with him!",
+              "Upwork client", "SaaS email strategy", "upwork-saas-email-strategy.png", True),
+    "copy": ("great experience working with Muddassir - look forward to more in future!",
+             "Upwork client", "SaaS email copywriter", "upwork-saas-email-copywriter.png", True),
+    "ayman": ("When Muddassir wrote my cold email campaign, I was blown away by the quality of his work. His ability to craft engaging and persuasive emails is truly remarkable. Thanks to Muddassir's expertise, my response rate was an impressive 80%, and people appreciated my outreach emails.",
+              "Ayman S.", "Content Writer. Verified Upwork review", "upwork-ayman.png", False),
+}
+
+
+def quotes(*keys):
+    out = ""
+    for k in keys:
+        text, name, src, img, stars = TESTIMONIALS[k]
+        s = '<span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' if stars else ""
+        out += (f'<figure class="quote">{s}<blockquote>&ldquo;{text}&rdquo;</blockquote>'
+                f'<figcaption>{name}<span>{src}</span></figcaption>'
+                f'<details><summary>See the screenshot</summary><img src="/images/proof/{img}" alt="Screenshot of the review from {name}." loading="lazy"></details></figure>')
+    cls = "quotes two" if len(keys) in (2, 4) else "quotes"
+    return f'<div class="{cls}">{out}</div>'
 
 
 def close(h2, text, button, fine=""):
     f = f'<p class="fine nocheck">{fine}</p>' if fine else ""
     return f'<section class="close"><div class="wrap"><h2>{h2}</h2><p>{text}</p>{button}{f}</div></section>'
 
+
+def two_choice(h2, text, stay, go, button, fine=""):
+    """The two choice close: keep going as you are, or take the next step."""
+    f = f'<p class="fine nocheck">{fine}</p>' if fine else ""
+    return (f'<section class="close"><div class="wrap"><span class="label">Two choices</span><h2>{h2}</h2><p>{text}</p>'
+            f'<div class="choices"><div class="choice"><span class="label">Choice one</span><h3>{stay[0]}</h3><p>{stay[1]}</p></div>'
+            f'<div class="choice go"><span class="label">Choice two</span><h3>{go[0]}</h3><p>{go[1]}</p>{button}</div></div>{f}</div></section>')
+
+
+def founder(*lines, button="", title="Message from the founder"):
+    b = button
+    return ('<div class="founder founder-card"><div><img src="/images/muddassir.png" alt="Muddassir Abdur Rub" width="150" height="150">'
+            '<p class="who">Muddassir Abdur Rub<span>Founder, ex doctor</span></p></div>'
+            f'<div><h2>{title}</h2>{ps(*lines)}{b}</div></div>')
 
 NAV = [("SaaS", "/saas/"), ("Ecommerce", FLOWS), ("Coaches", "/coaches/"),
        ("Case Studies", "/case-studies/"), ("About", "/about/"), ("Newsletter", LETTERS)]
@@ -264,16 +332,17 @@ def redirect(target, title, desc=""):
 '''
 
 
-OLLY_ALT = "Slack message from Olly at Passion.io listing total email revenue of $2,442,707, Black Fridays of $615,355, mini promos of $643,381, nurture emails of $68,564 and webinar follow ups of $1,115,407."
-T_MATT = ("linkedin-matthias-passion-io.png", "LinkedIn recommendation from Matthias Bellmann, founder of Passion.io.")
-T_KIT = ("upwork-convertkit.png", "Five star Upwork review: Hire him. One of the most intelligent and strategic humans I have ever worked with.")
-T_STRAT = ("upwork-saas-email-strategy.png", "Five star Upwork review for SaaS email strategy.")
-T_COPY = ("upwork-saas-email-copywriter.png", "Five star Upwork review for a SaaS email copywriter job.")
-T_BRAIN = ("upwork-fb-ads-brainhive.png", "Five star Upwork review: So much thought went into this project.")
-T_AYMAN = ("upwork-ayman.png", "Verified Upwork testimonial: an 80% response rate on a cold email campaign.")
 
-# ---------------------------------------------------------------- HOME
-# Reader: cold, unaware. Lead: proclamation. One action: pick your business.
+
+OLLY_ALT = "Slack message from Olly at Passion.io listing total email revenue of $2,442,707, Black Fridays of $615,355, mini promos of $643,381, nurture emails of $68,564 and webinar follow ups of $1,115,407."
+BOOK_LINE = "Within 48 hours, you get a list of 3 to 5 places you are losing money."
+
+# Numbers from the Slack message. Used as stat cards so nobody has to squint at the screenshot.
+OLLY_STATS = stats(("$2,442,707", "total email revenue, 2023 to 2025"),
+                   ("$13 to $27", "revenue per lead on the same traffic"),
+                   ("$1,115,407", "from webinar follow up emails"),
+                   ("$615,355", "from three Black Fridays"), four=True)
+
 STORY = (
     "AI has made it easier than ever to start a business.",
     "But it's harder than ever to grow and scale one.",
@@ -285,37 +354,61 @@ STORY = (
     '<small class="muted">Source: <a href="https://www.bls.gov/bdm/us_age_naics_00_table7.txt">US Bureau of Labor Statistics</a>. Businesses opened in the year to March 2023.</small>',
 )
 
+METHOD = cards(
+    ("", "Read the chart", "Sales calls. Support tickets. Replies. Revenue by email. Your customers tell you what is wrong."),
+    ("", "Find the leak", "Each leak gets a name and a place. The biggest one goes first."),
+    ("", "Fix it", "The emails get written and launched in your voice. Then the numbers get checked."),
+    numbered=True)
+
+PROOF_SPLIT = (
+    '<div class="split"><div><span class="label">The proof</span><h2>Do not take my word for it. <em>Read the Slack message.</em></h2>'
+    + ps("Olly at Passion.io sent me these numbers from his team.",
+         "Every big number on this site has a screen like this one behind it.",
+         '<a href="/case-studies/saas/">Read the full case study</a>')
+    + "</div>" + shot("olly-kpis.jpg", OLLY_ALT, "The start of the message. The case study shows all of it.") + "</div>"
+)
+
+# ---------------------------------------------------------------- HOME
+# Reader: cold, unaware. Lead: proclamation. One action: pick your business.
 HOME = hero(
     "For businesses doing $250K to $1M a year",
     "Most growth comes from <em>the customers you already have.</em>",
     "You paid to get your leads and customers. Retention Rules finds the money leaking from them, then fixes it.",
     btn("Choose your business", "#choose"),
     ("100% Job Success on Upwork", "Klaviyo deliverability certified", "Founded by an ex doctor"),
-) + (
-    '<section class="trust"><div class="wrap"><h2><em>$4M+</em> in tracked revenue.</h2>' + logos() + "</div></section>"
-) + f'<section class="sec" id="choose"><div class="wrap">' + head(
-    "Start here", "Which one <em>sounds like you?</em>", "Pick your business. The page you land on shows the fix."
-) + doors() + "</div></section>" + sec(
-    '<div class="split"><div><span class="label">The proof</span><h2>Do not take my word for it. <em>Read the Slack message.</em></h2>'
-    + ps("Olly at Passion.io sent me these numbers from his team.",
-         "$2.4M+ in email revenue. Revenue per lead doubled. A record Black Friday.",
-         "The biggest numbers on this site have a screen like this one behind them.")
-    + "</div>" + shot("olly-kpis.jpg", OLLY_ALT, "The start of the message. See all of it in the case study.") + "</div>", "panel"
+) + trust() + sec(
+    head("Start here", "Which one <em>sounds like you?</em>", "Pick your business. The page you land on shows the fix.") + doors(),
+    id="choose"
 ) + sec(
     head("The problem", "Buying more ads is <em>the costly fix.</em>", "Sales dip, so the business buys more traffic. The leak stays open.")
     + cards(
         ("", "Leads go cold", "You paid for each lead. Most hear from you a few times, then never again."),
         ("", "Customers buy once", "They buy, then drift off. Nobody gives them a reason to come back."),
         ("", "Emails all sound the same", "Same claim. Same discount. So your list stops reading."),
-    )
+        numbered=True), "panel"
 ) + sec(
-    head("The method", "A doctor's rule, <em>used on your marketing.</em>", "Doctors find out what is wrong before they treat it. Each job here runs the same way.")
-    + cards(
-        ("Step 1", "Read the chart", "Sales calls. Support tickets. Replies. Revenue by email. Your customers tell you what is wrong."),
-        ("Step 2", "Find the leak", "Each leak gets a name and a place. The biggest one goes first."),
-        ("Step 3", "Fix it", "The emails get written and launched in your voice. Then the numbers get checked."),
+    head("What the leak costs", "The money is <em>already on your list.</em>", "Here is what one list was holding back. Same traffic the whole time.")
+    + OLLY_STATS + action('<a href="/case-studies/">See every case study</a>')
+) + sec(
+    head("Myths busted", "Five things that <em>keep the leak open.</em>", "Each one sounds right. Each one costs money.")
+    + myths(
+        ("We need more traffic.", "Most businesses have more leads than they use. Passion.io doubled revenue per lead on the same traffic."),
+        ("Email is dead.", "Email made $2,442,707 for one client from 2023 to 2025."),
+        ("More emails will burn out our list.", "We went from one newsletter a week to two or three. Unsubscribes stayed in the normal range. Newsletter revenue grew 4x."),
+        ("A discount is the best reason to buy.", "Psychic Sharma kept the same offers. New writing took opens from 10% to 34%."),
+        ("Any writer can fix this.", "Writing comes last. First comes the research: sales calls, tickets and replies. That tells you what to write."),
     ), "panel"
 ) + sec(
+    head("The method", "A doctor's rule, <em>used on your marketing.</em>", "Doctors find out what is wrong before they treat it. Each job here runs the same way.")
+    + METHOD
+) + sec(
+    head("The offer", "One fix for <em>each kind of business.</em>", "Each one starts small and shows you the numbers first.")
+    + cards(
+        ("SaaS", "Free leak audit, then the emails", "Within 48 hours, you get 3 to 5 leaks by name. If we are a fit, I write the emails that close them."),
+        ("Ecommerce", "9 email flows for a one-time pay", "Written, designed and launched in 6 days. If they don't recover $20K within 90 days, you get a full refund."),
+        ("Coaches", "Post-paid Promo Campaigns", "I write and launch a promo to your list. No retainer. No setup fee. You pay only from the sales it makes."),
+    ) + action(btn("Choose your business", "#choose")), "panel"
+) + sec(PROOF_SPLIT) + sec(
     head("Case studies", "Real work. <em>Real screens.</em>", "Three results. Each one shows the proof.")
     + '<div class="cases">' + case(
         "/case-studies/saas/", "olly-kpis.jpg", "$13 to $27", "Revenue per lead at Passion.io", "Same traffic. Each lead became worth twice as much."
@@ -323,18 +416,30 @@ HOME = hero(
         "/case-studies/coaches/", "bf-day3.png", "$615,355", "Three Black Fridays", "Promo emails to a list of coaches, from 2023 to 2025."
     ) + case(
         "/case-studies/ecommerce/", "word:Psychic Sharma", "10% to 34%", "Open rate at Psychic Sharma", "Same list. Same offers. New writing."
-    ) + '</div><div class="action"><a href="/case-studies/">See all case studies</a></div>'
+    ) + '</div>' + action('<a href="/case-studies/">See all case studies</a>'), "panel"
 ) + sec(
     head("What clients say", "People notice when <em>the emails get sharper.</em>")
-    + wall(T_MATT, T_KIT, T_BRAIN, T_STRAT, T_COPY) + wide(T_AYMAN), "panel"
+    + quotes("matt", "kit", "brain", "ayman", "strat", "copy")
 ) + sec(
-    '<div class="founder"><img src="/images/muddassir.png" alt="Muddassir Abdur Rub" width="120" height="120"><div><h2>Message from the founder</h2>'
-    + ps("I'm a doctor turned full-time direct response marketer.", *STORY)
-    + '<p><strong>If it is getting harder to keep your customers buying from you, let&#39;s talk.</strong></p>'
-    + btn("Book a free audit call", BOOK)
-    + '<strong style="margin-top:24px">Muddassir Abdur Rub</strong><span class="muted">Founder</span></div></div>'
+    founder("I'm a doctor turned full-time direct response marketer.", *STORY,
+            "<strong>If it is getting harder to keep your customers buying from you, let&#39;s talk.</strong>",
+            button=btn("Book a free audit call", BOOK)), "panel"
+) + sec(
+    head("Is this a fit?", "Who <em>this is for.</em>")
+    + compare("Not a fit", ["No sales yet", "No list and no customers", "You want a cheap writer"],
+              "A good fit", ["$250K to $1M a year", "SaaS, ecommerce or coaching", "A proven offer and a list"])
+) + sec(
+    head("Questions", "What people <em>ask first.</em>") + faq(
+        ("Who is Retention Rules for?", "SaaS founders, ecommerce brands and coaches doing $250K to $1M a year. You need a proven offer and a list."),
+        ("What does it cost?", "It depends on your business. SaaS starts with a free audit. Ecommerce is a one-time pay. Coaches pay nothing upfront. Each page has the details."),
+        ("Which email tools do you work in?", "Klaviyo, HubSpot, Kit, ActiveCampaign, Mailchimp and most others."),
+        ("Will the emails sound like me?", "Yes. Every email is written in your voice, from your customers' own words."),
+        ("How fast do I see results?", "The audit takes 48 hours. Flows launch in 6 days. A promo runs for 5 to 7 days."),
+    ), "panel"
 ) + (
-    '<section class="close"><div class="wrap"><h2>Which one <em>is you?</em></h2>' + doors() + "</div></section>"
+    '<section class="close"><div class="wrap"><span class="label">Two choices</span><h2>Keep buying traffic, <em>or fix the leak.</em></h2>'
+    '<p>You can keep paying for new leads and hope they stick. Or you can earn more from the ones you have. Pick your business to start.</p>'
+    + doors() + "</div></section>"
 )
 
 # ---------------------------------------------------------------- SAAS
@@ -352,38 +457,66 @@ SAAS = hero(
         ("", "Users never set it up", "They pay, then never get to the first win. They cancel soon after."),
         ("", "Webinars go nowhere", "People sign up and watch. Then they get a weak follow up."),
         ("", "You only email to launch", "Your list hears from you when you want money. So it stops reading."),
-    cols="four")
+        cols="two", numbered=True)
+) + sec(
+    head("What a fixed leak looks like", "Same app. Same traffic. <em>More money.</em>", "These numbers come from one SaaS that sells an app to coaches.")
+    + OLLY_STATS, "panel"
 ) + sec(
     head("Why it stays broken", "More ads do not <em>fix churn.</em>")
     + compare("The usual fix", ["Buy more traffic", "Add a discount", "Send a monthly newsletter", "Guess what users want"],
-              "What we do", ["Read your sales calls and tickets", "Find the biggest leak first", "Write each email for one job", "Check the numbers after launch"]), "panel"
+              "What we do", ["Read your sales calls and tickets", "Find the biggest leak first", "Write each email for one job", "Check the numbers after launch"])
 ) + sec(
-    head("What gets built", "Four places <em>to stop the leak.</em>")
+    head("Myths busted", "Five things founders <em>believe about churn.</em>")
+    + myths(
+        ("Churn is a product problem.", "Often the product is fine. The user never got to the first win. Welcome emails can walk them there."),
+        ("Our users ignore email.", "They ignore emails that sound like everyone else. Emails in their own words get read."),
+        ("A webinar is done when it ends.", "At Passion.io, the follow up emails made $1,115,407. The sale closes after the webinar."),
+        ("We only need to email at launch.", "A list that only hears from you at launch stops reading. Passion.io's newsletter made 4x more once it went out two or three times a week."),
+        ("We need a bigger list first.", "Your leads are worth more than you think. Revenue per lead went from $13 to $27 on the same traffic."),
+    ), "panel"
+) + sec(
+    head("The method", "A doctor's rule, <em>used on your funnel.</em>", "Doctors find out what is wrong before they treat it. Your emails get the same care.")
+    + METHOD
+) + sec(
+    head("The offer", "Start with a <em>free leak audit.</em>", "You get the leaks by name before you pay for anything.")
     + cards(
-        ("", "Welcome emails", "They get a new user to the first win."),
-        ("", "Trial and cart emails", "They reach people who were close to buying."),
-        ("", "Webinar follow up", "It reaches people who showed up and did not buy."),
-        ("", "Launch and promo emails", "They give people a reason to buy now."),
-    cols="four")
+        ("", "A look at your funnel", "We go through your trial, welcome, webinar and launch emails together."),
+        ("", "3 to 5 leaks by name", "Within 48 hours, you get each leak, where it is and why it costs you."),
+        ("", "The biggest leak first", "The list is ranked, so you know what to fix first."),
+        ("", "Yours to keep", "The list is yours, even if we never work together."),
+        cols="four", numbered=True, mint=True)
+    + action(btn("Book a free audit call", BOOK), "It takes one call. You keep the list."), "panel"
+) + sec(
+    head("What gets built", "Four places <em>to stop the leak.</em>", "If we are a fit, these are the emails I write and launch.")
+    + cards(
+        ("Onboarding", "Welcome emails", "They get a new user to the first win."),
+        ("Recovery", "Trial and cart emails", "They reach people who were close to buying."),
+        ("Webinars", "Webinar follow up", "It reaches people who showed up and did not buy."),
+        ("Revenue", "Launch and promo emails", "They give people a reason to buy now."),
+        cols="four")
 ) + sec(
     '<div class="split"><div><span class="label">The proof</span><h2>$2.4M+ for one SaaS. <em>Here is the message.</em></h2>'
     + ps("Passion.io sells an app to coaches. I wrote its emails for two years.",
          "Olly's team pulled these numbers. Webinar follow up alone brought in $1,115,407.",
          '<a href="/case-studies/saas/">Read the full case study</a>')
-    + "</div>" + shot("olly-kpis.jpg", OLLY_ALT) + "</div>", "panel"
-) + sec(
-    '<div class="cards two">' + bars("Revenue per lead", [("2023", 13, "$13"), ("2024", 20, "$20"), ("2025", 27, "$27")], "Numbers from the Slack message above.")
+    + "</div>" + shot("olly-kpis.jpg", OLLY_ALT) + "</div>"
+    + '<div class="grid two mt">'
+    + bars("Revenue per lead", [("2023", 13, "$13"), ("2024", 20, "$20"), ("2025", 27, "$27")], "Numbers from the Slack message above.")
     + bars("Webinar follow up revenue", [("2023", 108094, "$108,094"), ("2024", 658024, "$658,024"), ("2025", 349289, "$349,289")], "2025 is a partial year.")
-    + "</div>"
+    + "</div>", "panel"
 ) + sec(
-    head("What SaaS clients say", "Read the <em>real reviews.</em>") + wall(T_MATT, T_STRAT, T_COPY, T_KIT), "panel"
+    head("What SaaS clients say", "Read the <em>real reviews.</em>") + quotes("matt", "strat", "kit", "copy")
+) + sec(
+    founder("I'm a doctor turned full-time direct response marketer.",
+            "Doctors don't treat before they know what is wrong. I work the same way.",
+            "At Passion.io, I sat in on more than 20 sales calls before I changed the emails. That research shaped every email I wrote.",
+            "Your users already tell you why they leave. I find where they say it, then write the emails that answer it.",
+            button=btn("Book a free audit call", BOOK)), "panel"
 ) + sec(
     head("How it starts", "Three steps. <em>The first is free.</em>")
-    + cards(
-        ("Step 1", "Book a call", "We look at your funnel. I ask where you think it leaks."),
-        ("Step 2", "Get your leaks", "Within 48 hours, you get 3 to 5 leaks by name. You keep the list."),
-        ("Step 3", "Fix it", "If we are a fit, I write the emails. We launch them and check the numbers."),
-    )
+    + steps(("Book a call", "We look at your funnel. I ask where you think it leaks."),
+            ("Get your leaks", "Within 48 hours, you get 3 to 5 leaks by name. You keep the list."),
+            ("Fix it", "If we are a fit, I write the emails. We launch them and check the numbers."))
 ) + sec(
     head("Is this a fit?", "Who <em>this is for.</em>")
     + compare("Not a fit", ["No users yet", "No list to email", "You want a cheap writer"],
@@ -394,10 +527,13 @@ SAAS = hero(
         ("What does the audit cost?", "It is free. You keep the list of leaks, even if we never work together."),
         ("What does the fix cost?", "You get a price after the audit, once we both know how big the leaks are."),
         ("Which email tools do you work in?", "Klaviyo, HubSpot, Kit, ActiveCampaign, Mailchimp and most others."),
+        ("Do I need to give you access?", "Not for the audit. Read access helps, but we can start from a screen share."),
+        ("How long until the emails are live?", "It depends on how many leaks we fix. You get a timeline with the price."),
     )
-) + close(
-    "Find out what your users <em>are telling you.</em>",
-    "Within 48 hours, you get a list of 3 to 5 places you are losing money.",
+) + two_choice(
+    "Find out what your users <em>are telling you.</em>", BOOK_LINE,
+    ("Keep guessing", "Buy more traffic, add a discount and hope this month is different."),
+    ("Get your leaks by name", "Book a call. In 48 hours you know where the money goes and what to fix first."),
     btn("Book a free audit call", BOOK),
 )
 
@@ -410,9 +546,26 @@ COACHES = hero(
     btn("Book a call", BOOK_COACH),
     ("$1.25M+ from promo emails", "Nothing upfront", "Your list stays yours"),
 ) + logostrip() + sec(
+    head("Sound familiar?", "Your list sits quiet <em>between launches.</em>", "You built the list. Most months, it makes nothing.")
+    + cards(
+        ("", "You only email to launch", "Your people hear from you a few times a year. Then you wonder why they don't buy."),
+        ("", "Promos feel pushy", "So you skip them. The money stays on the table."),
+        ("", "No time to write one", "You coach all week. A full campaign never makes it to the top of the list."),
+        ("", "Retainers cost first", "You pay a writer every month, whether the emails sell or not."),
+        cols="two", numbered=True)
+) + sec(
     head("The offer", "What is a <em>Post-paid Promo Campaign?</em>", "I come up with the idea, write the campaign and launch it on your email list and socials. I work on commission only.")
     + compare("A normal retainer", ["You pay each month", "You pay if it flops", "You carry the risk"],
-              "A Post-paid Promo", ["Nothing upfront", "No sales, no bill", "I carry the risk"])
+              "A Post-paid Promo", ["Nothing upfront", "No sales, no bill", "I carry the risk"]), "panel"
+) + sec(
+    head("Myths busted", "Five reasons coaches <em>skip promos.</em>", "None of them hold up.")
+    + myths(
+        ("Promos burn out my list.", "Each email gives people something. Even those who do not buy are glad they read it."),
+        ("I need a new product first.", "Your birthday, a new bonus or the end of the year is reason enough. The program stays the same."),
+        ("Black Friday is for stores.", "Three Black Fridays to a list of coaches made $615,355."),
+        ("Good marketing needs a retainer.", "Here you pay nothing upfront. No sales, no bill."),
+        ("It won't sound like me.", "Every email is written in your voice. You read it and say yes or no."),
+    )
 ) + sec(
     head("What you get", "The whole promo. <em>Done for you.</em>")
     + cards(
@@ -420,7 +573,7 @@ COACHES = hero(
         ("", "The emails and posts", "All of it is written in your voice."),
         ("", "The launch", "I load it into your email tool and get it live."),
         ("", "A page check", "I can review your sales page before the promo starts."),
-    cols="four"), "panel"
+        cols="four", numbered=True), "panel"
 ) + sec(
     head("Pick your moment", "Three kinds <em>of promo.</em>", "We pick the one that fits your month.")
     + cards(
@@ -429,21 +582,29 @@ COACHES = hero(
         ("Business", "Your news", "A launch, a new bonus or an open door to your program."),
     )
 ) + sec(
-    head("The proof", "$615,355 from three <em>Black Fridays.</em>", "These promos went to a list of coaches at Passion.io. Short promos made another $643,381.")
-    + '<div class="split"><div>' + bars("Black Friday email revenue", [("2023", 168311, "$168,311"), ("2024", 256094, "$256,094"), ("2025", 190950, "$190,950")], "From the Slack message beside this chart.")
-    + "</div>" + shot("olly-full.jpg", OLLY_ALT) + '</div><div class="action"><a href="/case-studies/coaches/">See the emails in the case study</a></div>', "panel"
-) + sec(
     head("How it runs", "Your only job is <em>to read it.</em>")
-    + timeline(("We talk", "We go over your list, your offer and your dates."),
-               ("I build it", "I write the promo. You can say no at any time."),
-               ("It runs", "A few short emails warm up the list. Then it goes live for 5 to 7 days."),
-               ("You get paid first", "When it ends, we look at the sales. I bill my commission on the cash you got."))
+    + steps(("We talk", "We go over your list, your offer and your dates."),
+            ("I build it", "I write the promo. You can say no at any time."),
+            ("It runs", "A few short emails warm up the list. Then it goes live for 5 to 7 days."),
+            ("You get paid first", "When it ends, we look at the sales. I bill my commission on the cash you got.")), "panel"
 ) + sec(
-    head("What clients say", "From the founder <em>who saw it work.</em>") + wall(T_MATT, T_BRAIN, T_KIT) + wide(T_AYMAN), "panel"
+    head("The proof", "$615,355 from three <em>Black Fridays.</em>", "These promos went to a list of coaches at Passion.io. Short promos made another $643,381.")
+    + stats(("$615,355", "from three Black Fridays"), ("$256,094", "in 30 days, the record year"), ("$643,381", "from short promos"))
+    + '<div class="split mt">' + bars("Black Friday email revenue", [("2023", 168311, "$168,311"), ("2024", 256094, "$256,094"), ("2025", 190950, "$190,950")], "From the Slack message beside this chart.")
+    + shot("olly-full.jpg", OLLY_ALT) + '</div>' + action('<a href="/case-studies/coaches/">See the emails in the case study</a>')
+) + sec(
+    head("What clients say", "From the founder <em>who saw it work.</em>") + quotes("matt", "brain", "kit", "ayman"), "panel"
+) + sec(
+    founder("I'm a doctor turned full-time direct response marketer.",
+            "At Passion.io, I wrote Black Friday emails for a list of coaches.",
+            "I learned that a list does not get tired of good emails. It gets tired of the same email.",
+            "So each promo starts with a real reason to buy. Then each email gives your people something, even if they don't buy.",
+            "I only get paid if it works. That keeps me honest.",
+            button=btn("Book a call", BOOK_COACH))
 ) + sec(
     head("Is this for you?", "Who <em>this is for.</em>", "A promo needs people to talk to.")
     + compare("Not a fit", ["No list and no following", "No proven program", "Your people do not know you yet"],
-              "A good fit", ["An email list or a real following", "A program that sells without you on a call", "People who already trust you"])
+              "A good fit", ["An email list or a real following", "A program that sells without you on a call", "People who already trust you"]), "panel"
 ) + sec(
     head("Questions", "What coaches <em>ask first.</em>") + faq(
         ("What does it cost?", "Nothing upfront. I take a commission on the sales from the promo. We go over the numbers on the call."),
@@ -452,10 +613,12 @@ COACHES = hero(
         ("Will this burn out my list?", "No. Each email gives people something, so even those who do not buy are glad they read it."),
         ("Do you build sales pages?", "No. I write the promo and review your page. The page stays yours."),
         ("How much work is it for me?", "You read the copy and say yes or no."),
-    ), "panel"
-) + close(
+    )
+) + two_choice(
     "See what your list can do <em>in 10 days.</em>",
     "Book a call. We will look at your list and your offer, and pick your first promo.",
+    ("Wait for the next launch", "Your list stays quiet. The money from this month stays on the table."),
+    ("Run a promo with no risk", "I write it, launch it and get paid only from the sales. No sales, no bill."),
     btn("Book a call", BOOK_COACH),
     "The range is a goal and depends on your list, your offer and your audience. It is not a guarantee. The Black Friday numbers above came in over 30 days.",
 )
@@ -465,152 +628,247 @@ CASES = hero(
     "Real numbers. Real screens.",
     "The work, <em>with the proof.</em>",
     "Pick your kind of business. Each case study shows what was wrong, what changed and what it made.",
-) + '<section class="trust"><div class="wrap"><h2><em>$4M+</em> in tracked revenue.</h2>' + logos() + "</div></section>" + sec(
-    '<div class="group" id="saas"><h3>SaaS</h3><div class="cases">' + case(
+) + trust() + sec(
+    head("How to read them", "Each case study runs <em>the same way.</em>", "So you can skim to the part you care about.")
+    + steps(("The result", "The number first, with the screen behind it."),
+            ("The problem", "What was wrong, in plain words."),
+            ("The fix", "What changed, step by step."),
+            ("The proof", "The real message or email. No mockups."))
+) + sec(
+    head("SaaS", "Three wins for <em>one app.</em>", "Passion.io sells an app to coaches. I wrote its emails for two years.")
+    + '<div class="cases">' + case(
         "/case-studies/saas/", "olly-kpis.jpg", "$2.4M+", "Passion.io email revenue", "Revenue per lead doubled from $13 to $27 on the same traffic."
     ) + case(
         "/case-studies/webinar/", "buyer-persona-system.png", "$1,115,407", "Webinar follow up emails", "The biggest revenue line, built from customer research."
     ) + case(
         "/case-studies/nurture/", "nurture-email-faq.png", "4x", "Newsletter revenue", "From $9,712 to $42,423 on the same list, with no promos."
-    ) + '</div></div><div class="group" id="coaches"><h3>Coaches</h3><div class="cases two">' + case(
+    ) + "</div>", "panel", id="saas"
+) + sec(
+    head("Coaches", "Promos to <em>a list of coaches.</em>", "Black Friday and short promos, from 2023 to 2025.")
+    + '<div class="cases two">' + case(
         "/case-studies/coaches/", "bf-day3.png", "$615,355", "Three Black Fridays", "Promo emails to a list of coaches. The 2024 promo was a record."
     ) + case(
         "/case-studies/coaches/", "bf-final.png", "$643,381", "Short promos", "Mini promos to the same list, from 2023 to 2025."
-    ) + '</div></div><div class="group" id="ecommerce"><h3>Ecommerce</h3><div class="cases">' + case(
+    ) + "</div>", id="coaches"
+) + sec(
+    head("Ecommerce", "Stores that <em>sell online.</em>", "Readings, lamps and wellness.")
+    + '<div class="cases">' + case(
         "/case-studies/ecommerce/", "word:Psychic Sharma", "10% to 34%", "Psychic Sharma open rate", "Same list. Same offers. The writing changed."
     ) + case(
         "", "logo:moonlamp-wordmark.png", "$784K", "The Original Moon Lamp", "Black Friday email revenue from an existing list."
     ) + case(
         "", "word:Oshun", "30+ emails", "Oshun", "A full email system, built from scratch before launch."
-    ) + "</div></div>"
-) + '<section class="close"><div class="wrap"><h2>Which one <em>is you?</em></h2>' + doors() + "</div></section>"
+    ) + "</div>", "panel", id="ecommerce"
+) + sec(
+    head("What clients say", "In their <em>own words.</em>") + quotes("matt", "kit", "brain", "ayman", "strat", "copy")
+) + (
+    '<section class="close"><div class="wrap"><span class="label">Your turn</span><h2>Which one <em>is you?</em></h2>'
+    '<p>Pick your business. The next page shows how the fix works for you.</p>' + doors() + "</div></section>"
+)
 
-CASE_SAAS = hero(
+
+def case_page(pill, h1, sub, cta, stat_items, client, problem, fix_head, fix_items, result, proof, quote_keys, closing):
+    """Case study order: result, client, problem, fix, result, proof, next step."""
+    out = hero(pill, h1, sub, cta) + sec(stats(*stat_items), "tight")
+    out += sec(head("The client", client[0]) + lead_copy(*client[1:]), "panel")
+    out += sec(head("The problem", problem[0]) + lead_copy(*problem[1:-1]) + (problem[-1] or ""))
+    out += sec(head("The fix", fix_head[0], fix_head[1]) + fix_items, "panel")
+    out += sec(head("The result", result[0], result[1]) + result[2])
+    out += sec(head("The proof", proof[0], proof[1]) + proof[2], "panel")
+    out += sec(head("What the client said", "In their <em>own words.</em>") + quotes(*quote_keys))
+    out += closing
+    return out
+
+
+SAAS_CLOSE = two_choice(
+    "Find the leak <em>in your business.</em>", BOOK_LINE,
+    ("Keep guessing", "Buy more traffic and hope the next month is different."),
+    ("Get your leaks by name", "Book a call. In 48 hours you know where the money goes."),
+    btn("Book a free audit call", BOOK))
+
+CASE_SAAS = case_page(
     "SaaS case study: Passion.io",
     "Revenue per lead doubled <em>on the same traffic.</em>",
     "Each lead brought in $13. Two years later, each one brought in $27. Email made $2,442,707 along the way.",
     btn("Book a free audit call", BOOK),
-) + sec(stats(("$13 to $27", "revenue per lead, 2023 to 2025"),
-              ("$2,442,707", "total email revenue"),
-              ("3.5x", "email revenue from the newsletter")), "tight") + mid(
-    "<h2>The client.</h2>" + ps(
-        "Passion.io sells an app to coaches.",
-        "Its founder ran a live workshop each Friday.",
-        "I worked there as senior copywriter and wrote the emails.",
-    ) + "<h2>Reading the chart.</h2><p>Before the emails changed, the research did.</p><ul>"
-    "<li>I sat in on more than 20 sales calls and took down the words people used.</li>"
-    "<li>I read the support tickets.</li>"
-    "<li>I sent a short email with two questions to the list, again and again.</li>"
-    "<li>After each Friday workshop, I logged new pains and doubts.</li></ul>"
-    + shot("buyer-persona-system.png", "The buyer persona document built for Passion.io from sales calls.", "One of the research docs. Each email started here.")
-    + "<h2>Finding the leak.</h2>" + ps("The biggest money sat in the days after a webinar. So I went to work on those emails.")
-    + bars("Email revenue by source", [("Webinar", 1115407, "$1,115,407"), ("Promos", 643381, "$643,381"), ("Black Friday", 615355, "$615,355"), ("Nurture", 68564, "$68,564")])
-    + "<h2>The fix.</h2><ul><li>The list got split into groups, so people got emails that fit them.</li>"
-    "<li>The message got sharper and used the customers' own words.</li>"
-    "<li>The emails got a voice that readers knew.</li></ul>"
-    + "<h2>The result.</h2>" + bars("Revenue per lead", [("2023", 13, "$13"), ("2024", 20, "$20"), ("2025", 27, "$27")])
-    + "<p>The traffic stayed the same. The leads became worth twice as much.</p><h2>The full message.</h2><p>Olly's team pulled every number on this page.</p>"
-    + shot("olly-full.jpg", OLLY_ALT) + "<h2>What the founder said.</h2>" + shot(*T_MATT)
-) + close("Find the leak <em>in your business.</em>", "Within 48 hours, you get a list of 3 to 5 places you are losing money.", btn("Book a free audit call", BOOK))
+    [("$13 to $27", "revenue per lead, 2023 to 2025"), ("$2,442,707", "total email revenue"), ("3.5x", "email revenue from the newsletter")],
+    ("An app for <em>coaches.</em>", "Passion.io sells an app to coaches.", "Its founder ran a live workshop each Friday.", "I worked there as senior copywriter and wrote the emails."),
+    ("The money sat <em>after the webinar.</em>", "Before the emails changed, the research did. It showed where the money was.",
+     "The biggest money sat in the days after a webinar. So I went to work on those emails first.",
+     '<div class="narrow mt">' + bars("Email revenue by source", [("Webinar", 1115407, "$1,115,407"), ("Promos", 643381, "$643,381"), ("Black Friday", 615355, "$615,355"), ("Nurture", 68564, "$68,564")]) + "</div>"),
+    ("Read the chart, <em>then write.</em>", "Four kinds of research, then three changes to the emails."),
+    cards(("Research", "20+ sales calls", "I sat in and took down the words people used."),
+          ("Research", "Support tickets", "I read them for the doubts that stop a sale."),
+          ("Research", "Two-question emails", "I asked the list, again and again."),
+          ("Research", "Friday workshops", "After each one, I logged new pains and doubts."),
+          cols="four")
+    + '<div class="mt">' + cards(("Change", "Split the list", "People got emails that fit them."),
+                                 ("Change", "Sharper message", "It used the customers' own words."),
+                                 ("Change", "A voice readers knew", "Every email sounded like the same person."),
+                                 mint=True) + "</div>"
+    + '<div class="mt">' + shot("buyer-persona-system.png", "The buyer persona document built for Passion.io from sales calls.", "One of the research docs. Each email started here.", big=True) + "</div>",
+    ("Each lead became <em>worth twice as much.</em>", "The traffic stayed the same.",
+     '<div class="narrow">' + bars("Revenue per lead", [("2023", 13, "$13"), ("2024", 20, "$20"), ("2025", 27, "$27")]) + "</div>"),
+    ("The full <em>Slack message.</em>", "Olly's team pulled every number on this page.", OLLY_STATS + '<div class="mt">' + shot("olly-full.jpg", OLLY_ALT, big=True) + "</div>"),
+    ("matt",),
+    SAAS_CLOSE,
+)
 
-CASE_WEBINAR = hero(
+CASE_WEBINAR = case_page(
     "SaaS case study: Passion.io",
     "Webinar follow up emails made <em>$1,115,407.</em>",
     "People who watch a webinar have raised a hand. The emails after it are where the sale closes. So that is where I went to work.",
     btn("Book a free audit call", BOOK),
-) + sec(stats(("$1,115,407", "from webinar follow up emails"), ("6x", "growth from 2023 to 2024"), ("20+", "sales calls behind the copy")), "tight") + mid(
-    bars("Webinar follow up revenue", [("2023", 108094, "$108,094"), ("2024", 658024, "$658,024"), ("2025", 349289, "$349,289")], "2025 is a partial year.")
-    + "<h2>How the emails ran.</h2><ul>"
-    "<li><strong>Same day.</strong> The first email went out within hours. It took on the top doubt from the live chat.</li>"
-    "<li><strong>Days 2 to 4.</strong> Three emails. Each one explained one feature and tied it to one pain.</li>"
-    "<li><strong>Day 5.</strong> A customer story that matched the reader.</li>"
-    "<li><strong>Days 6 and 7.</strong> A clear deadline and the full bonus list.</li></ul>"
-    + "<h2>Why it earned more each year.</h2><ul>"
-    "<li>Cold traffic and the existing list each got their own follow up.</li>"
-    "<li>Each cycle, the weakest email got swapped for a new idea from the research.</li>"
-    "<li>Each email ran a subject line test. Weak ones got cut in the same campaign.</li></ul>"
-    + shot("buyer-persona-system.png", "The buyer persona document behind the webinar emails.", "The research doc behind the emails.")
-    + "<h2>The proof.</h2>" + shot("olly-full.jpg", OLLY_ALT)
-) + close("Your webinar leads <em>are still on your list.</em>", "Within 48 hours, you get a list of 3 to 5 places you are losing money.", btn("Book a free audit call", BOOK))
+    [("$1,115,407", "from webinar follow up emails"), ("6x", "growth from 2023 to 2024"), ("20+", "sales calls behind the copy")],
+    ("A weekly webinar <em>for coaches.</em>", "Passion.io sells an app to coaches.", "Its founder ran a live workshop each Friday. People who watched were close to buying."),
+    ("Warm leads, <em>weak follow up.</em>", "People showed up and watched. Then the emails after the webinar had to close the sale.",
+     "That week after the webinar was the biggest chance to earn. It needed a plan for each day.", ""),
+    ("One job <em>for each day.</em>", "Seven days after each webinar, each with its own email."),
+    steps(("Same day", "The first email went out within hours. It took on the top doubt from the live chat."),
+          ("Days 2 to 4", "Three emails. Each one explained one feature and tied it to one pain."),
+          ("Day 5", "A customer story that matched the reader."),
+          ("Days 6 and 7", "A clear deadline and the full bonus list."))
+    + '<div class="mt">' + cards(
+        ("", "Two follow ups", "Cold traffic and the existing list each got their own."),
+        ("", "Swap the weakest", "Each cycle, the weakest email got a new idea from the research."),
+        ("", "Test every subject", "Weak subject lines got cut in the same campaign."),
+        numbered=True) + "</div>",
+    ("It earned more <em>each year.</em>", "2025 is a partial year.",
+     '<div class="narrow">' + bars("Webinar follow up revenue", [("2023", 108094, "$108,094"), ("2024", 658024, "$658,024"), ("2025", 349289, "$349,289")]) + "</div>"),
+    ("The research and <em>the numbers.</em>", "The research doc behind the emails, and the message with the numbers.",
+     '<div class="shots">' + shot("buyer-persona-system.png", "The buyer persona document behind the webinar emails.", "The research doc behind the emails.") + shot("olly-full.jpg", OLLY_ALT, "The full message from Olly's team.") + "</div>"),
+    ("matt", "strat"),
+    two_choice("Your webinar leads <em>are still on your list.</em>", BOOK_LINE,
+               ("Leave them be", "They watched, they left and they forget you."),
+               ("Follow up the right way", "Book a call. Find out what your webinar follow up is missing."),
+               btn("Book a free audit call", BOOK)),
+)
 
-CASE_NURTURE = hero(
+CASE_NURTURE = case_page(
     "SaaS case study: Passion.io",
     "Newsletter revenue grew <em>4x on the same list.</em>",
     "No promos. No sale dates. The list did not grow to do it. The emails changed.",
     btn("Book a free audit call", BOOK),
-) + sec(stats(("$9,712", "in 2023"), ("$42,423", "in 2025"), ("24", "kinds of email opening tested")), "tight") + mid(
-    bars("Newsletter email revenue", [("2023", 9712, "$9,712"), ("2024", 16429, "$16,429"), ("2025", 42423, "$42,423")])
-    + "<h2>The two changes.</h2><ul>"
-    "<li><strong>More sends.</strong> We went from one email a week to two or three. Unsubscribes stayed in the normal range.</li>"
-    "<li><strong>New formats.</strong> Stories, reader questions, Reddit notes and customer reviews took turns.</li></ul>"
-    "<h2>How each email worked.</h2>" + ps("First came a story worth reading on its own. Then came a soft plug at the end.", "The product never led. It always closed.")
-    + shot("nurture-email-faq.png", "A reader question email written for Passion.io.", "One of the reader question emails.")
-    + "<h2>The proof.</h2>" + shot("olly-full.jpg", OLLY_ALT)
-) + close("Your newsletter could be <em>a revenue line.</em>", "Within 48 hours, you get a list of 3 to 5 places you are losing money.", btn("Book a free audit call", BOOK))
+    [("$9,712", "in 2023"), ("$42,423", "in 2025"), ("24", "kinds of email opening tested")],
+    ("A list that <em>read but rarely bought.</em>", "Passion.io sells an app to coaches.", "Its newsletter went out once a week. It made $9,712 in 2023."),
+    ("Too few sends, <em>one format.</em>", "One email a week is easy to miss. The same format each week is easy to skip.",
+     "The list was fine. It just did not hear from us enough, in enough ways.", ""),
+    ("Two changes. <em>That's all.</em>", "No new list. No discount."),
+    cards(("", "More sends", "We went from one email a week to two or three. Unsubscribes stayed in the normal range."),
+          ("", "New formats", "Stories, reader questions, Reddit notes and customer reviews took turns."),
+          cols="two", numbered=True)
+    + '<div class="narrow mt">' + lead_copy("First came a story worth reading on its own. Then came a soft plug at the end.", "The product never led. It always closed.") + "</div>",
+    ("4x, with <em>no promos.</em>", "Each year, the newsletter made more.",
+     '<div class="narrow">' + bars("Newsletter email revenue", [("2023", 9712, "$9,712"), ("2024", 16429, "$16,429"), ("2025", 42423, "$42,423")]) + "</div>"),
+    ("A real email and <em>the numbers.</em>", "One of the reader question emails, and the message with the numbers.",
+     '<div class="shots">' + shot("nurture-email-faq.png", "A reader question email written for Passion.io.", "One of the reader question emails.") + shot("olly-full.jpg", OLLY_ALT, "The full message from Olly's team.") + "</div>"),
+    ("matt", "copy"),
+    two_choice("Your newsletter could be <em>a revenue line.</em>", BOOK_LINE,
+               ("Keep it as is", "One email a week that people skim and forget."),
+               ("Make it pay", "Book a call. Find out what your newsletter could earn."),
+               btn("Book a free audit call", BOOK)),
+)
 
-CASE_COACH = hero(
+CASE_COACH = case_page(
     "Coaches case study: Passion.io",
     "Three Black Friday promos. <em>$615,355.</em>",
     "One list of coaches. One promo window a year. Here is what those emails did, and here are the emails.",
     btn("Book a call", BOOK_COACH),
-) + sec(stats(("$256,094", "in 30 days, a record year"), ("11", "emails in the 7 day early access"), ("About $100K", "before any rival sale began")), "tight") + mid(
-    bars("Black Friday email revenue", [("2023", 168311, "$168,311"), ("2024", 256094, "$256,094"), ("2025", 190950, "$190,950")])
-    + "<h2>The plan.</h2>" + ps("Most sales open on Friday. We opened early for the people on the list.", "They could buy from us before they saw a single rival offer.")
-    + "<h2>Each day had a job.</h2><ul>"
-    "<li><strong>Day 1.</strong> A tease to warm up the list.</li>"
-    "<li><strong>Day 2.</strong> The cart opens, then a new angle on burnout.</li>"
-    "<li><strong>Day 3.</strong> A feature, with keeping clients as the angle.</li>"
-    "<li><strong>Day 4.</strong> The top questions, then a short reminder.</li>"
-    "<li><strong>Day 5.</strong> A second feature reveal.</li>"
-    "<li><strong>Day 6.</strong> Customer wins, then three myths busted.</li>"
-    "<li><strong>Day 7.</strong> The close, with all the bonuses laid out.</li></ul>"
-    + "<h2>The real emails.</h2>" + '<div class="shots">' + shot("bf-day3.png", "A Passion.io Black Friday email: early access gone in 3 days.", "Three days to go.")
-    + shot("bf-final.png", "A Passion.io Black Friday email: midnight deadline.", "The final day.") + "</div>"
-    + "<h2>The numbers.</h2>" + shot("olly-full.jpg", OLLY_ALT) + "<h2>What the founder said.</h2>" + shot(*T_MATT)
-) + close("See what a promo can do <em>for your list.</em>", "Book a call. We will look at your list and your offer.", btn("Book a call", BOOK_COACH))
+    [("$256,094", "in 30 days, a record year"), ("11", "emails in the 7 day early access"), ("About $100K", "before any rival sale began")],
+    ("A list of <em>coaches.</em>", "Passion.io sells an app to coaches.", "Once a year, the Black Friday promo went to the whole list."),
+    ("Every sale opens <em>on the same day.</em>", "Most Black Friday sales open on Friday. By then, inboxes are full of rival offers.",
+     "Our people would see every other deal before they saw ours.", ""),
+    ("Open early. <em>Give each day a job.</em>", "We opened early for the people on the list. They could buy from us before they saw a single rival offer."),
+    steps(("Day 1", "A tease to warm up the list."),
+          ("Day 2", "The cart opens, then a new angle on burnout."),
+          ("Day 3", "A feature, with keeping clients as the angle."),
+          ("Day 4", "The top questions, then a short reminder."))
+    + '<div class="mt">' + steps(("Day 5", "A second feature reveal."),
+                                              ("Day 6", "Customer wins, then three myths busted."),
+                                              ("Day 7", "The close, with all the bonuses laid out.")) + "</div>",
+    ("A record <em>in 2024.</em>", "Black Friday email revenue, three years running.",
+     '<div class="narrow">' + bars("Black Friday email revenue", [("2023", 168311, "$168,311"), ("2024", 256094, "$256,094"), ("2025", 190950, "$190,950")]) + "</div>"),
+    ("The real emails <em>and the numbers.</em>", "Two of the emails, then the message with the numbers.",
+     '<div class="shots">' + shot("bf-day3.png", "A Passion.io Black Friday email: early access gone in 3 days.", "Three days to go.")
+     + shot("bf-final.png", "A Passion.io Black Friday email: midnight deadline.", "The final day.") + "</div>"
+     + '<div class="mt">' + shot("olly-full.jpg", OLLY_ALT, big=True) + "</div>"),
+    ("matt", "brain"),
+    two_choice("See what a promo can do <em>for your list.</em>", "Book a call. We will look at your list and your offer.",
+               ("Wait for next year", "Your list stays quiet until the next launch."),
+               ("Run a promo with no risk", "No retainer. No setup fee. You pay only from the sales."),
+               btn("Book a call", BOOK_COACH)),
+)
 
-CASE_ECOM = hero(
+CASE_ECOM = case_page(
     "Ecommerce case study: Psychic Sharma",
     "Same list. Same offers. <em>Opens went from 10% to 34%.</em>",
     "Psychic Sharma had a list that barely opened its emails. The writing was the one thing that changed.",
     btn("See the flows and price", FLOWS),
-) + sec(stats(("10% to 34%", "top open rate"), ("Under 1% to 3%", "click rate on the best sends"), ("5", "sends in one sprint, each with a new idea")), "tight") + mid(
-    bars("Top open rate", [("Before", 10, "10%"), ("After", 34, "34%")])
-    + "<h2>The client.</h2>" + ps("This brand sells readings online to women aged 35 to 60.", "Many of them were tired of dating.")
-    + "<h2>The leak.</h2>" + ps("The old emails led with the offer. The open rate sat at 10%.")
-    + "<h2>The fix.</h2><p>The new emails led with a story. Each of the five used a new idea.</p><ul>"
-    "<li>A tale of two people with one small difference.</li><li>A mistake, told as a confession.</li>"
-    "<li>A hook about a famous name.</li><li>A take on dating apps that broke the pattern.</li>"
-    "<li>A quiet email about the fear of being alone.</li></ul>"
-    + ps("The subject lines stopped selling and started to raise a question.", "The offer came in the last third of each email.")
-    + "<h2>The result.</h2>" + ps("The best sends hit a 3% click rate, up from under 1%.", "The list, the offers and the platform stayed the same.")
-) + close("Get emails that <em>bring buyers back.</em>", "See the flows, the price and the guarantee.", btn("See the flows and price", FLOWS))
+    [("10% to 34%", "top open rate"), ("Under 1% to 3%", "click rate on the best sends"), ("5", "sends in one sprint, each with a new idea")],
+    ("Online readings <em>for women 35 to 60.</em>", "This brand sells readings online to women aged 35 to 60.", "Many of them were tired of dating."),
+    ("The emails led <em>with the offer.</em>", "Every email opened with the deal. People learned to skip them.",
+     "The open rate sat at 10%.", ""),
+    ("Lead with a story. <em>Five new ideas.</em>", "The subject lines stopped selling and started to raise a question. The offer came in the last third of each email."),
+    cards(("", "Two people, one difference", "A tale of two people with one small difference."),
+          ("", "A confession", "A mistake, told as a confession."),
+          ("", "A famous name", "A hook about a famous name."),
+          ("", "Dating apps", "A take on dating apps that broke the pattern."),
+          ("", "The quiet fear", "A quiet email about the fear of being alone."),
+          numbered=True),
+    ("Opens more <em>than tripled.</em>", "The list, the offers and the platform stayed the same.",
+     '<div class="grid two">' + bars("Top open rate", [("Before", 10, "10%"), ("After", 34, "34%")]) + bars("Best click rate", [("Before", 1, "Under 1%"), ("After", 3, "3%")]) + "</div>"),
+    ("What it <em>looked like.</em>", "Same list, same offers. Only the writing changed.",
+     stats(("10%", "open rate before"), ("34%", "top open rate after"), ("3%", "click rate on the best sends"))),
+    ("brain", "kit"),
+    two_choice("Get emails that <em>bring buyers back.</em>", "See the flows, the price and the guarantee.",
+               ("Keep the same emails", "Same deal up top. Same 10% opens."),
+               ("Get the 9 flows", "Written, designed and launched in 6 days, with a refund guarantee."),
+               btn("See the flows and price", FLOWS)),
+)
 
 # ---------------------------------------------------------------- ABOUT
 # Story template: Pixar Story Spine (Kenn Adams, 1991).
 ABOUT = hero(
     "The story",
     "Why <em>Retention Rules exists.</em>",
-    "I'm a doctor turned full-time direct response marketer.",
+    "I'm a doctor turned full-time direct response marketer. This is why I do this work, and how.",
     btn("Book a free audit call", BOOK),
-) + logostrip() + mid(
-    '<div class="founder" style="margin-bottom:40px"><img src="/images/muddassir.png" alt="Muddassir Abdur Rub" width="120" height="120"><div><strong style="margin:0">Muddassir Abdur Rub</strong><span class="muted">Founder, ex doctor</span></div></div>'
-    + ps(
-        *STORY,
-    ) + "<h2>The message that sums it up.</h2>" + shot("olly-full.jpg", OLLY_ALT)
+) + logostrip() + sec(
+    founder(*STORY, title="Message from the founder")
+) + sec(
+    head("The rule", "One rule came with me <em>from medicine.</em>", "Find out what is wrong before you treat it. Every job here runs on it.")
+    + METHOD, "panel"
+) + sec(
+    head("How the work runs", "Four promises <em>on every job.</em>")
+    + cards(
+        ("", "Research first", "Sales calls, tickets and replies come before a single email is written."),
+        ("", "Your voice", "Every email is written to sound like you, in your customers' words."),
+        ("", "Numbers checked", "After launch, we look at what each email made."),
+        ("", "Your list stays yours", "Everything I write and build belongs to you."),
+        cols="four", numbered=True)
+) + sec(
+    head("The track record", "The numbers <em>so far.</em>", "Every number has a screen behind it.")
+    + stats(("$4M+", "in tracked revenue"), ("$2,442,707", "email revenue for one SaaS"), ("100%", "Job Success on Upwork"), ("Certified", "Klaviyo deliverability"), four=True)
+    + '<div class="mt">' + shot("olly-full.jpg", OLLY_ALT, "The message that sums it up, from Olly's team at Passion.io.", big=True) + "</div>", "panel"
+) + sec(
+    head("What clients say", "Read the <em>real reviews.</em>") + quotes("matt", "kit", "brain", "ayman")
 ) + sec(
     head("Fit", "Who <em>this is for.</em>")
     + compare("Not a fit", ["No sales yet", "No list and no customers", "Agencies"],
               "A good fit", ["$250K to $1M a year", "SaaS, ecommerce and coaches", "A proven offer and a list"]), "panel"
-) + sec(
-    head("What clients say", "Read the <em>real reviews.</em>") + wall(T_MATT, T_KIT, T_BRAIN) + wide(T_AYMAN)
-) + close("See where <em>you are losing money.</em>", "Within 48 hours, you get a list of 3 to 5 places you are losing money.", btn("Book a free audit call", BOOK))
+) + two_choice(
+    "See where <em>you are losing money.</em>", BOOK_LINE,
+    ("Keep buying traffic", "Pay for new leads and hope they stick this time."),
+    ("Find the leak first", "Book a call. In 48 hours you get 3 to 5 leaks by name."),
+    btn("Book a free audit call", BOOK),
+)
 
 NOT_FOUND = hero(
     "Page not found",
     "This page <em>moved.</em>",
     "Pick your business and you will find what you came for.",
 ) + sec(doors())
+
 
 PAGES = {
     "/": ("Retention Rules", "Most growth comes from the customers you already have. Retention Rules helps businesses at $250K to $1M a year earn more from the leads and customers they already paid for.", HOME, None),

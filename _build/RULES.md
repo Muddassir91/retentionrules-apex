@@ -17,7 +17,9 @@ Set by Muddassir on November 6, 2026.
 - Routing choices are three fully clickable cards, never a row of buttons with a shared headline. Each card lets the reader self-identify first ("I run a SaaS"), then names the problem in their words. Set by him on November 7, 2026.
 - A CTA names the clear next step, never the ultimate outcome. It says what happens on click ("Book a free audit call"), not the result ("Fix my churn", "Find my leak"). Set by him on November 7, 2026.
 - The founder story is his own words, about the reader and not a career timeline: doctor turned marketer, AI makes starting easy and growing hard, failure rates, retention, the sanctuary mission. Failure rates come from BLS Table 7; recheck when a new cohort is out. Set by him on November 7, 2026.
-- Buttons are raised and pressable like dropkickcopy.com: 12px corners, darker 4px bottom edge, bold uppercase, brand teal. Cards are flat: a dark top rule, no box, no rounded corners, no shadow. Set by him on November 7, 2026.
+- Buttons and cards follow flows.retentionrules.com. Buttons: teal, 10px corners, sentence case, arrow. Cards: white or mint, 1px mint border, 22px corners, soft shadow. Testimonials are quote cards copied word for word from the screenshot, with the screenshot one tap away. Set by him on November 30, 2026. This replaces the November 7 rule of raised uppercase buttons and flat ruled cards.
+- Every page follows the master sales page skeleton ("Copy Bank Building" in Drive): problem-solution lead, myths busted, founder story, offer introduction, two choice close. Each point is its own section. Pages may run long, but every section must be easy to skim on mobile and desktop. Set by him on November 30, 2026.
+- The per-page design checklist lives in _build/DESIGN-CHECKLIST.md.
 - Every page must pass the copy gate. `python3 _build/build.py` checks the grade.
 
 ## Editing
