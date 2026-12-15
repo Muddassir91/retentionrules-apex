@@ -157,21 +157,21 @@ TICKET_SMALL_VIP = f"VIP ${PRICE_VIP} &middot; Live + lifetime replay + full too
 TICKET_SMALL_STD = f"Standard ${PRICE_STD} &middot; Live + 7-day replay + planner"
 
 HERO = f'''<section class="hero"><div class="wrap">
-<p class="pill"><span class="dot"></span>For coaches and creators with 5,000+ email subscribers</p>
-<h1>Stop posting more content and chasing new followers. <em>Get paid by the list you already have.</em></h1>
-<p class="sub">In one {LENGTH_HOURS}-hour live workshop, learn the <strong>{METHOD}</strong> and leave with a promo you can start sending on Monday, the same process that can bring in an extra <strong>$20,000 to $200,000 from your email list within 10 days</strong>, without ads, new content or a new course.</p>
+<p class="pill"><span class="dot"></span>For coaches and creators with 5,000+ subscribers who sell from organic content, not ads</p>
+<h1>Make an extra $20,000 from your email list within 10 days, <em>or get your ticket back and a free promo plan.</em></h1>
+<p class="sub">In one {LENGTH_HOURS}-hour live workshop, you build a 10-day promo for the list you already have with the <strong>{METHOD}</strong>, so you can start sending it on Monday. You don't need ads, new content or a new course to do it.</p>
 <p class="when-pill">Live on Zoom &middot; {DAY} &middot; {TIME}</p>
 {vsl()}
 <div class="cta-row">{cta("Save my seat", ticket="vip")}</div>
 <p class="scarcity"><span class="dot"></span>Only {SEATS} live seats, and the next workshop won't run before {NEXT_RUN}</p>
-<div class="trustline"><span>$4M+ from email for coaches and creators</span><span>No ads or new content needed</span><span>Full refund if it isn't worth 10x your ticket</span></div>
+<div class="trustline"><span>$4M+ from email for coaches and creators</span><span>No ads or new content needed</span><span>$20K in 10 days or your money back</span></div>
 <p class="lede">You'll learn the exact process behind more than $4M in email revenue for coaches and creators, and watch me pull up real coaching emails live on screen and rebuild quiet newsletters into 10-day promos that subscribers actually buy from (even if your list hasn't bought anything in months).</p>
 {timer()}
 <p class="host">Hosted live by <strong>{HOST}</strong> (Founder, Retention Rules &middot; $4M+ in tracked email revenue using this exact process)</p>
 <div class="hero-points">{checks(
     "<strong>Real promo teardowns, live:</strong> I'm pulling up real emails from coaches, course creators and membership owners, and rebuilding their offers, subject lines and send plans on screen.",
     "<strong>Built for the list you already have:</strong> It works on Kit, Kajabi, Klaviyo, GoHighLevel or any email tool, whether you have 5,000 subscribers or 50,000, and whether you're stuck at $50K a month or your last launch did half of the one before.",
-    "<strong>Leave with a 10-day plan you can start on Monday:</strong> Follow along and you'll walk out with your offer, your angle and your 10 days of emails mapped out. If you don't, I'll refund your ticket.")}</div>
+    "<strong>Leave with a 10-day plan you can start on Monday:</strong> Follow along and you'll walk out with your offer, your angle and your 10 days of emails mapped out. If the promo doesn't bring in $20,000 within 10 days, the guarantee below has you covered.")}</div>
 </div></section>'''
 
 DIAGNOSIS = f'''<section class="band mint"><div class="wrap">
@@ -324,9 +324,11 @@ FAQS = [
 ]
 
 GF = f'''<section class="band"><div class="wrap"><div class="gf">
-<div class="guarantee"><div class="seal">10x<br>value</div><span class="eyebrow">Risk reversal</span>
-<h2>The no-risk, <em>10x value</em> guarantee</h2>
-<p>Show up to the {LENGTH_HOURS}-hour workshop live or watch the replay with either ticket. If you don't feel it gave you at least 10 times your ticket price back in a clear offer, a send plan and emails you can start writing, email <a href="mailto:{SUPPORT}">{SUPPORT}</a> within 7 days and we'll refund 100% of your ticket. No hoops, and no awkward questions.</p>
+<div class="guarantee"><div class="seal">$20K<br>or refund</div><span class="eyebrow">Better than no risk</span>
+<h2>The $20K in 10 days, <em>keep everything</em> guarantee</h2>
+<p>Join live or watch the replay with either ticket, then send the promo you build within 30 days. If it doesn't bring in an extra $20,000 within 10 days of your first email, email <a href="mailto:{SUPPORT}">{SUPPORT}</a> with your numbers and you get three things:</p>
+<ul class="g-list"><li>Every cent of your ticket back.</li><li>You keep the full toolkit, the templates and the replay.</li><li>I get on a free 1:1 call with you and plan your next promo myself.</li></ul>
+<p>Not sure the day after the workshop? Email within 7 days for a full refund, and nobody will ask you why.</p>
 <p>(You're joining a workshop about selling to people who already trust you. If I didn't back my own offer, you shouldn't trust a word I say.)</p></div>
 <div class="faq-head"><span class="eyebrow">FAQ</span><h2>Frequently asked <em>questions</em></h2>
 <div class="faq">''' + "".join(
@@ -477,7 +479,7 @@ CHECKOUT = f'''<section class="co"><div class="wrap">
 <ul class="checks" data-items-std hidden>{"".join(f"<li>{x}</li>" for x in STD_ITEMS)}</ul>
 <div class="total"><div><strong>Total due today</strong><small>One-time payment. Any taxes show at checkout.</small></div><b data-total>${PRICE_VIP}</b></div></div>
 <div class="side-card">{timer()}</div>
-<div class="side-card mintcard"><h3>The no-risk, 10x value guarantee</h3><p>Attend live or watch the replay. If it isn't worth 10 times your ticket, email us within 7 days for a full refund.</p></div>
+<div class="side-card mintcard"><h3>The $20K in 10 days guarantee</h3><p>Send your promo within 30 days. If it doesn't bring in $20,000 within 10 days, you get your ticket back, keep the toolkit and get a free 1:1 promo plan from me. You can also ask for a full refund within 7 days of the workshop.</p></div>
 </aside>
 </div>
 </div></section>
