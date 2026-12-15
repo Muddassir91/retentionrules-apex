@@ -42,3 +42,10 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 - The pages are noindex and stay out of the nav and sitemap until launch. Placeholders are in [square brackets]; the build prints the ones left.
 - Whop plan ids, the form endpoint, the date and the video embed are set at the top of `_build/workshop.py`.
 - Never show the commission rate on these pages.
+
+## Coaches page (redesigned December 15, 2026)
+- A cold-traffic sales page for coaches and experts with 5,000+ subscribers and a program that already sells. He asked for it to look professional for cold traffic and not like a SaaS page.
+- Order: promise hero with a real result card, logos, problem letter, money math band, offer with retainer comparison, value stack, how it runs, proof, myths, reviews, risk reversal promise, founder, fit, FAQ, two choice close. Taken from his "Landing Page - Travel Coaches" doc and the classic long-form sales page order.
+- The header shows only the logo and the call button on this page, so cold visitors have no exits. Phones get a fixed call button at the bottom.
+- Every button books a call on the coach calendar. No video slot until the VSL exists.
+- Styles live in css/coaches.css, scoped to body.page-coaches, so no other page changes.
