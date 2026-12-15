@@ -390,3 +390,8 @@ dialog.optin::backdrop { background: rgba(6, 46, 42, 0.55); backdrop-filter: blu
 .g-list { margin: 0 0 16px; padding: 0; list-style: none; }
 .g-list li { position: relative; padding-left: 28px; margin: 8px 0; color: var(--ink, #0b1f1d); font-weight: 600; }
 .g-list li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: #0f766e; font-weight: 800; }
+
+/* Text-only proof cards (no screenshot implied) */
+.win.text { background: linear-gradient(160deg, #ffffff 0%, #f3fffc 100%); border-left: 4px solid var(--teal); }
+.win.text h3 { font-size: 21px; margin-bottom: 6px; }
+.win.text small { margin-top: 6px; }

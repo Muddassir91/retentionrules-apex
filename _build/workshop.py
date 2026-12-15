@@ -70,7 +70,7 @@ def vsl():
     return f'<div class="vsl"><div class="vsl-inner">{inner}</div></div>'
 
 
-def win(who, title, proof="", caption=""):
+def win(who, title, proof="", caption="", text=False):
     """A proof card. proof is an image file, 'link:file' for a text card that opens the
     screenshot, or '' when the screenshot still needs adding."""
     if proof.startswith("link:"):
@@ -81,6 +81,9 @@ def win(who, title, proof="", caption=""):
                 f'<img src="/images/proof/{proof}" alt="Screenshot showing {title}" loading="lazy"></a>')
         if caption:
             body += f"<small>{caption}</small>"
+    elif text:
+        body = f"<small>{caption}</small>" if caption else ""
+        return f'<figure class="win text"><span class="who">{who}</span><h3>{title}</h3>{body}</figure>'
     else:
         body = '<div class="todo">Screenshot goes here</div>'
         if caption:
@@ -157,7 +160,7 @@ TICKET_SMALL_VIP = f"VIP ${PRICE_VIP} &middot; Live + lifetime replay + full too
 TICKET_SMALL_STD = f"Standard ${PRICE_STD} &middot; Live + 7-day replay + planner"
 
 HERO = f'''<section class="hero"><div class="wrap">
-<p class="pill"><span class="dot"></span>For coaches and creators with 5,000+ subscribers who sell from organic content, not ads</p>
+<p class="pill"><span class="dot"></span>For coaches with around 5,000 email subscribers or more, an offer that already sells and a business built on content, not ads</p>
 <h1>Make an extra $20,000 from your email list within 10 days, <em>or get your ticket back and a free promo plan.</em></h1>
 <p class="sub">In one {LENGTH_HOURS}-hour live workshop, you build a 10-day promo for the list you already have with the <strong>{METHOD}</strong>, so you can start sending it on Monday. You don't need ads, new content or a new course to do it.</p>
 <p class="when-pill">Live on Zoom &middot; {DAY} &middot; {TIME}</p>
@@ -165,7 +168,7 @@ HERO = f'''<section class="hero"><div class="wrap">
 <div class="cta-row">{cta("Save my seat", ticket="vip")}</div>
 <p class="scarcity"><span class="dot"></span>Only {SEATS} live seats, and the next workshop won't run before {NEXT_RUN}</p>
 <div class="trustline"><span>$4M+ from email for coaches and creators</span><span>No ads or new content needed</span><span>$20K in 10 days or your money back</span></div>
-<p class="lede">You'll learn the exact process behind more than $4M in email revenue for coaches and creators, and watch me pull up real coaching emails live on screen and rebuild quiet newsletters into 10-day promos that subscribers actually buy from (even if your list hasn't bought anything in months).</p>
+<p class="lede">Our emails have made $4M for coaches and creators like you. In this workshop you'll learn the exact process behind those numbers, and watch me pull up real coaching emails on screen and rebuild quiet newsletters into 10-day promos that subscribers actually buy from, even if your list hasn't bought anything in months.</p>
 {timer()}
 <p class="host">Hosted live by <strong>{HOST}</strong> (Founder, Retention Rules &middot; $4M+ in tracked email revenue using this exact process)</p>
 <div class="hero-points">{checks(
@@ -177,16 +180,16 @@ HERO = f'''<section class="hero"><div class="wrap">
 DIAGNOSIS = f'''<section class="band mint"><div class="wrap">
 {head("The wrong diagnosis", "You don't have an audience problem. You have a <em>sleeping list</em> problem.")}
 <div class="prose">
-<p>Most coaches I talk to have already done the hard part. They have thousands of subscribers, an offer that has sold, and a newsletter that goes out most weeks.</p>
-<p>Here's what one creator platform's list did once it was treated as a sales channel and not just a newsletter:</p>
+<p>Most coaches I talk to have already done the hard part. They have around 5,000 subscribers, an offer that has sold, a business doing somewhere near $50K a month and a newsletter that goes out most weeks.</p>
+<p>Here's what happened when coaches and creators like them started treating the list as a sales channel and not just a newsletter:</p>
 </div>
 <div class="mid"><div class="stat-row">
-<div class="stat-card"><b>$2,442,707</b><span>in email revenue from one list of coaches and creators, 2023 to 2025.</span></div>
-<div class="stat-card"><b>$13 to $27</b><span>revenue per subscriber, on the same list, once the emails started selling.</span></div>
-<div class="stat-card"><b>3.5x</b><span>newsletter revenue on the same list, with no discounts.</span></div>
+<div class="stat-card"><b>$2,400,000+</b><span>generated from email for one coach, with the screenshot further down this page.</span></div>
+<div class="stat-card"><b>$84,982</b><span>for a breathwork coach on one Black Friday, from her $3,000 offer.</span></div>
+<div class="stat-card"><b>$40,000+</b><span>for a CSA trauma coach from a list of only 1,500 subscribers.</span></div>
 </div></div>
 <div class="prose">
-<p>The list was the same, and so were the subscribers. What changed was what the emails asked people to do.</p>
+<p>None of these lists doubled overnight, and the subscribers were the same people who had been reading the newsletter for months. What changed was what the emails asked them to do.</p>
 <p>Now look at what almost every coach does instead:</p>
 {checks(
     "<strong>Their last launch did half of the one before &rarr;</strong> so they post more content and chase new followers to refill the list.",
@@ -195,6 +198,7 @@ DIAGNOSIS = f'''<section class="band mint"><div class="wrap">
     "<strong>They finally run a promo &rarr;</strong> so they send &ldquo;50% off&rdquo; three times and teach the list to wait for the next discount.", cls="crosses")}
 <p><strong>Here is the blunt truth:</strong></p>
 <div class="callout"><p>Growing a list you never sell to just means you <em>work twice as hard for the same money.</em></p></div>
+<p>Here's the maths on a list of 5,000. An extra $20,000 works out to $4 per subscriber, which is just ten sales of a $2,000 program, or one buyer for every 500 people who already open your emails.</p>
 <p>Almost every coach runs their list like a <strong>newsletter</strong>: helpful emails, a launch once or twice a year, and long months in between where thousands of people who already trust them hear about nothing they can buy.</p>
 <p>A newsletter keeps a list warm. <strong>A warm list only buys when it gets one clear offer, a real reason to act this week, and ten days of emails that sound like you.</strong></p>
 <p>Fix that one bottleneck, and the rest of your business gets easier:</p>
@@ -209,10 +213,10 @@ SITUATIONS = f'''<section class="band"><div class="wrap">
 {head("Who this is for", "Built for three <em>specific situations</em>")}
 <div class="grid3">
 <article class="situ"><span class="num">1</span><h3>The coach with a big list and a quiet inbox</h3>
-<p>You have 5,000 or more subscribers, you send a newsletter most weeks, and people reply to say they love it. <strong>The problem:</strong> almost nobody buys from it, and the list only makes money when you launch.</p>
+<p>You have around 5,000 subscribers or more, you send a newsletter most weeks, and people reply to say they love it. <strong>The problem:</strong> almost nobody buys from it, and the list only makes money when you launch.</p>
 <p class="change"><strong>What changes:</strong> You'll see how to turn the newsletter you already send into a 10-day promo for an offer your list has already bought, so the same readers start paying you.</p></article>
 <article class="situ"><span class="num">2</span><h3>The creator stuck between launches</h3>
-<p>Your launches work, and a good one can bring in $50K or more. <strong>The problem:</strong> every launch takes months to build, the months in between start from zero, and your revenue looks like a heart monitor instead of a line.</p>
+<p>Your launches work, and a good month can bring in $50K or more. <strong>The problem:</strong> every launch takes months to build, the months in between start from zero, and your revenue looks like a heart monitor instead of a line.</p>
 <p class="change"><strong>What changes:</strong> You'll learn how to run a short promo in any month of the year, so the gaps between launches start paying for themselves.</p></article>
 <article class="situ"><span class="num">3</span><h3>The expert who hates sounding salesy</h3>
 <p>You've seen promos that read like a used car ad and you don't want your name on one. <em>&ldquo;Will people unsubscribe? Will a discount cheapen my program? What if my list is tired of hearing from me?&rdquo;</em></p>
@@ -260,20 +264,15 @@ LEARN = f'''<section class="band"><div class="wrap">
 </div></section>'''
 
 WINS = f'''<section class="band mint"><div class="wrap">
-{head("Proof", "What happens when coaches finally <em>sell to their list</em>")}
+{head("Proof", "What happens when coaches finally <em>sell to their list</em>", "Here are some of the results our emails have generated for coaches and creators.")}
 <div class="wall">
-{win("Creator platform &middot; Black Friday 2024", "$256,094 in 30 days from one promo", "olly-kpis.jpg", "A record Black Friday for the company, from emails to its list of coaches.")}
-{win("Breathwork coach &middot; Black Friday 2026", "$84,982 from one promo for a $3,000 offer", "", "[Add the screenshot]")}
-{win("Creator platform &middot; 2023 to 2024", "Webinar follow-up emails grew from $108,094 to $658,024 in one year", "olly-full.jpg")}
-{win("Trauma coach &middot; [year]", "$40,000+ from a list of 1,500 subscribers", "", "[Add the screenshot]")}
-{win("Creator platform &middot; Black Friday 2023", "$168,311 from one Black Friday promo", "link:olly-full.jpg")}
-{win("Ecommerce coach &middot; Halloween 2026", "$38,000 from a Halloween promo", "", "[Add the screenshot]")}
-{win("Creator platform &middot; 2023 to 2025", "$643,381 from short promos between launches", "link:olly-full.jpg")}
-{win("Coach &middot; Black Friday 2026", "3 sales from a list of 50 subscribers", "", "[Add the screenshot and the revenue]")}
-{win("Creator platform &middot; 2023 to 2025", "3.5x newsletter revenue on the same list, with no discounts", "link:olly-kpis.jpg")}
-{win("Creator platform &middot; Black Friday 2025", "$190,950 from the third Black Friday in a row", "link:olly-full.jpg")}
-{win("Sleep coach &middot; Year-end 2026", "[Result after December 28]", "", "[Add once the promo closes]")}
-{win("Creator platform &middot; 2023 to 2025", "Revenue per lead doubled, from $13 to $27", "link:olly-kpis.jpg")}
+{win("A screenshot from a coach himself", "Over $2,400,000 generated for a coach from email", "olly-kpis.jpg", "His own summary of the numbers, sent to me directly.")}
+{win("Breathwork coach", "A breathwork coach generated $84,982 on this Black Friday", "", "We promoted her $3,000 offer to her list.", text=True)}
+{win("CSA trauma coach", "40,000+ USD generated from a list of 1,500 subscribers", "", "Proof that a smaller list can still pay when the promo is right.", text=True)}
+{win("The full breakdown", "A Black Friday promo made $256,000 for a creator", "olly-full.jpg", "The full numbers behind it, year by year.")}
+{win("Ecom coach", "A Halloween promo made $38,000 for an ecom coach", "", "One short seasonal promo to a warm list.", text=True)}
+{win("SaaS coach", "Promos made $168,000 for a SaaS coach", "", "Short promos between launches, to the same list.", text=True)}
+{win("Across our clients", "Promos like these made over $1.2 million in two years", "", "The same 10-day structure you'll learn in this workshop.", text=True)}
 </div>
 </div></section>'''
 
@@ -314,7 +313,7 @@ FAQS = [
     ("How long can I watch the replay?",
      "Standard tickets get 7 days of replay access from the day it's posted. VIP tickets get lifetime access, plus the slides, the transcript and the full toolkit."),
     ("My list is on the small side. Is this still for me?",
-     "If you have at least [2,000] subscribers and an offer that has sold before, yes. The steps work the same on a smaller list, and Hour 1 shows you how to tell if your list is ready for a promo this month."),
+     "This workshop is built for coaches with around 5,000 subscribers and an offer that has sold before. If you have 2,000 to 5,000, the steps still work the same way, and one of our coaches made over $40,000 from a list of 1,500. Hour 1 shows you how to tell if your list is ready for a promo this month."),
     ("I already launch a few times a year. What's new here?",
      "A launch takes months to build. This is a short promo you can run in any month, to the list you already have, between launches. It's the part of the calendar most coaches leave empty."),
     ("Will this work on my email platform?",
@@ -340,7 +339,7 @@ CLOSE = f'''<section class="close"><div class="wrap">
 <span class="eyebrow" style="color:#5fe3d2">Two choices</span>
 <h2>One promo to your list can pay for <em>your whole quarter.</em></h2>
 <div class="choices">
-<div class="choice"><span class="eyebrow">Choice one</span><h3>Keep feeding the list</h3><p>Spend the next six months posting more content, chasing new followers and building the next course, while thousands of people who already trust you hear about nothing they can buy.</p></div>
+<div class="choice"><span class="eyebrow">Choice one</span><h3>Keep feeding the list</h3><p>Spend the next six months posting more content, chasing new followers and building the next course, while the 5,000 people who already trust you hear about nothing they can buy.</p></div>
 <div class="choice go"><span class="eyebrow">Choice two</span><h3>Sell to the list you have</h3><p>Spend {LENGTH_HOURS} focused hours on {DAY_SHORT} learning the exact {METHOD} that turns the list you already have into a sales event, and leave with your 10-day plan.</p></div>
 </div>
 <p class="date">{DAY} &middot; {TIME} &middot; Live on Zoom &middot; Only {SEATS} live seats</p>
@@ -367,15 +366,15 @@ ICS = "\r\n".join([
 THANKS = f'''<section class="hero"><div class="wrap">
 <p class="pill"><span class="dot"></span>Your seat is saved</p>
 <h1>You're in. Three quick steps to <em>get the most out of it.</em></h1>
-<p class="lede">Your receipt and Zoom link are on their way to your inbox. These three steps take about three minutes, and they make sure you leave the workshop with a plan you can use.</p>
-<div class="progress-card"><div class="labels"><span class="done">Ticket</span><span class="now">Calendar</span><span>4 questions</span><span>Inbox</span></div><div class="track"><i style="width:25%"></i></div></div>
+<p class="lede">Your receipt and Zoom link are on their way to your inbox. These three steps take about three minutes, and they make sure you leave the workshop with a 10-day promo plan built for your own list.</p>
+<div class="progress-card"><div class="labels"><span class="done">Ticket</span><span class="now">Calendar</span><span>5 questions</span><span>Inbox</span></div><div class="track"><i style="width:25%"></i></div></div>
 </div></section>
 <section class="band mint" style="padding-top:64px"><div class="wrap"><div class="tasks">
 <article class="task"><span class="n">1</span><div><h3>Put it on your calendar</h3>
 <p>{DAY} &middot; {TIME} &middot; Live on Zoom. Show up live if you can, because the teardowns are where most of the ideas come from, and you can ask your questions as we go.</p>
 <div class="row"><a class="ghost-cta" href="{GCAL}" target="_blank" rel="noopener"><span>Add to Google Calendar</span></a><a class="ghost-cta" href="/workshop/workshop.ics" download><span>Add to Apple or Outlook</span></a></div></div></article>
-<article class="task"><span class="n">2</span><div><h3>Answer 4 questions about your list</h3>
-<p>I use your answers to pick the promos I tear down live, so the examples look like your business.</p>
+<article class="task"><span class="n">2</span><div><h3>Answer 5 quick questions about your list</h3>
+<p>I use your answers to pick the promos I tear down live, so the examples look like your business and your list, not someone else\'s.</p>
 <form id="prep-form" class="mt" novalidate style="margin-top:18px">
 <div class="two-col">
 <div class="field"><label for="p-email">Email you signed up with</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
@@ -401,16 +400,16 @@ THANKS = f'''<section class="hero"><div class="wrap">
 
 # ------------------------------------------------------------------ CALL PAGE
 CALL = f'''<section class="hero"><div class="wrap">
-<p class="pill"><span class="dot"></span>For workshop attendees</p>
-<h1>Want my team to write and run <em>your next promo?</em></h1>
-<p class="lede">You've seen the {METHOD}. If you'd rather not write ten emails and check the numbers every morning, we can plan, write and run it for your list. There's no retainer and nothing upfront, because we only get paid from the sales the promo brings in. I take on [2 to 3] coaches a month.</p>
+<p class="pill"><span class="dot"></span>For workshop attendees with around 5,000 email subscribers or more and an offer that already sells</p>
+<h1>Get an extra $20,000 to $200,000 from your list in 10 days or less, <em>and pay nothing unless it sells.</em></h1>
+<p class="lede">You've seen the {METHOD}. If you'd rather not write ten emails and check the numbers every morning, my team plans, writes and runs the promo for your list, and you get the emails within 5 days of our first call. There's no retainer, setup or management fee, because we only earn from the revenue the promo brings in, and every email is yours to keep whether it sells or not. I take on [2 to 3] coaches a month.</p>
 <div class="progress-card"><div class="labels three"><span class="now">Apply</span><span>Book your call</span><span>Plan your promo</span></div><div class="track"><i data-apply-bar style="width:33%"></i></div></div>
 </div></section>
 <section class="band mint"><div class="wrap">
 {head("How it works", "Your promo, <em>done for you</em>", "Your only job is reading and approving the emails. Every sale is tracked inside the tools you already use, so you see the results yourself.")}
 <div class="how">
-<article class="situ"><span class="num">1</span><h3>We pick the offer</h3><p>On the call we look at your list and your best sellers, and pick the one offer your list is most ready to buy.</p></article>
-<article class="situ"><span class="num">2</span><h3>We write it in your voice</h3><p>Warm-ups, then the main promo, written from your past emails, videos and client stories, so it sounds like you.</p></article>
+<article class="situ"><span class="num">1</span><h3>We pick the offer</h3><p>On the call we look at your list and your best sellers, pick the one offer your list is most ready to buy, and shape the bonuses so the promo stands out without a discount.</p></article>
+<article class="situ"><span class="num">2</span><h3>We write it in your voice</h3><p>Warm-ups, then the main promo, written from your past emails, videos, client stories and your buyers\' own words, so every email sounds like you and gives readers real value even if they don\'t buy.</p></article>
 <article class="situ"><span class="num">3</span><h3>You approve, we send</h3><p>You read and approve the copy. We load it into your email platform and schedule every send.</p></article>
 <article class="situ"><span class="num">4</span><h3>We adjust every day</h3><p>Each morning we read yesterday's numbers and change today's email, so the promo gets sharper as it runs.</p></article>
 </div>
@@ -418,7 +417,7 @@ CALL = f'''<section class="hero"><div class="wrap">
 <section class="band"><div class="wrap">
 {head("Is this for you", "Built for lists that are <em>ready to sell</em>")}
 <div class="fitgrid">
-<div class="fit yes"><h3>A good fit</h3>{checks("Your list has 5,000 or more subscribers.", "You have an offer that has already sold.", "You can email your list for 10 days in a row.", "You make the decisions in your business.")}</div>
+<div class="fit yes"><h3>A good fit</h3>{checks("Your list has around 5,000 subscribers or more.", "You have an offer that has already sold, and your business brings in steady revenue each month.", "You can email your list for 10 days in a row.", "You make the decisions in your business.")}</div>
 <div class="fit no"><h3>Not a fit yet</h3>{checks("You don't have a list yet, or it's under 5,000.", "Your offer hasn't sold yet.", "You want ads or a new funnel built.", "You run an ecommerce store, which we help with in a separate service.", cls="crosses")}</div>
 </div>
 </div></section>
@@ -457,8 +456,8 @@ STD_ITEMS = [f"{LENGTH_HOURS}-hour live workshop with {HOST.split()[0]}", "The 1
 CHECKOUT = f'''<section class="co"><div class="wrap">
 <div class="co-top"><a href="/workshop/">&larr; Back to the workshop</a><ol class="co-steps" aria-label="Checkout progress"><li class="done"><i>1</i>Your details</li><li class="now"><i>2</i>Payment</li></ol><span class="secure">Secure checkout</span></div>
 <span class="eyebrow">{WORKSHOP}</span>
-<h1 class="co-title">Complete your order</h1>
-<p class="muted">{DAY} &middot; {TIME} &middot; Live on Zoom</p>
+<h1 class="co-title">Save your seat and leave with your 10-day promo plan</h1>
+<p class="muted">{DAY} &middot; {TIME} &middot; Live on Zoom &middot; Only {SEATS} live seats</p>
 <div class="co-grid">
 <div class="co-main">
 <section class="co-card"><h2>1. Choose your ticket</h2>
