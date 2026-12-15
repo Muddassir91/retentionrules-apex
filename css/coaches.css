@@ -11,12 +11,18 @@
 
 /* Hero: promise and button on the left, a real result on the right. */
 .c-hero { position: relative; overflow: hidden; padding: 72px 0 80px; background: linear-gradient(180deg, var(--panel) 0%, #fff 100%); border-bottom: 1px solid var(--soft-line); }
-.c-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
-.c-hero .pill { margin-bottom: 18px; font-size: 22px; }
-.c-hero h1 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.1; text-wrap: balance; }
-.c-hero .sub { margin: 22px 0 0; max-width: 600px; text-align: left; font-size: 20px; }
+/* Super header, headline, sub and button stay centred; the result card sits under them. */
+.c-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; justify-items: center; }
+.c-hero-copy { max-width: 980px; text-align: center; }
+.c-hero .pill { display: block; max-width: 760px; margin: 0 auto 18px; font-size: 22px; }
+.c-hero h1 { max-width: 980px; margin-inline: auto; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.1; text-wrap: balance; }
+.c-hero .sub { margin: 22px auto 0; max-width: 680px; text-align: center; font-size: 20px; }
 .c-hero .btn { margin-top: 30px; min-height: 60px; padding: 0 30px; font-size: 18px; }
-.ticks { display: grid; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 16px; font-weight: 500; }
+.ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin: 24px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 16px; font-weight: 500; }
+.hero-proof { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px 36px; align-items: center; width: 100%; max-width: 820px; text-align: left; }
+.hero-proof .label, .hero-proof .big, .hero-proof .what { grid-column: 1; }
+.hero-proof .hbars { grid-column: 2; grid-row: 1 / span 3; }
+.hero-proof .src { grid-column: 1 / -1; }
 .ticks li { position: relative; padding-left: 30px; }
 .ticks li::before { content: "\2713"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--panel-2); color: var(--teal); font-size: 12px; font-weight: 700; }
 .hero-proof { padding: 30px 28px; border: 1px solid var(--soft-line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
@@ -132,7 +138,9 @@
 .mobile-cta { display: none; }
 
 @media (max-width: 900px) {
-  .c-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .c-hero-grid { gap: 36px; }
+  .hero-proof { grid-template-columns: minmax(0, 1fr); }
+  .hero-proof .hbars { grid-column: 1; grid-row: auto; }
   .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .timeline::before { display: none; }
 }
