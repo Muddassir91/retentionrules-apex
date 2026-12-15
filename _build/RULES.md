@@ -42,3 +42,9 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 - The pages are noindex and stay out of the nav and sitemap until launch. Placeholders are in [square brackets]; the build prints the ones left.
 - Whop plan ids, the form endpoint, the date and the video embed are set at the top of `_build/workshop.py`.
 - Never show the commission rate on these pages.
+
+## Coaches page (updated December 15, 2026)
+- Written for coaches and experts with 5,000+ subscribers and a program that already sells. Headline: outcome, 10 days, and negative risk (pay nothing and keep every email).
+- Every button goes to the application form at #apply. The form shows the coach calendar only to lists that fit (5,000+, $10K+ a month, open to selling in 30 days). Cut-offs live in js/coaches.js.
+- COACH_FORM_ENDPOINT and VSL_EMBED sit at the top of the COACHES block in _build/build.py. The video block stays off the live page until VSL_EMBED is set.
+- Styles in css/coaches.css, behaviour in js/coaches.js. Both load on /coaches/ only.

@@ -1,0 +1,19 @@
+/* Coaches page only: video slot and the application form. Loaded by /coaches/. */
+.vsl-sec { padding-top: 0; }
+.vsl { position: relative; max-width: 860px; margin: 0 auto; aspect-ratio: 16 / 9; border: 1px solid var(--soft-line); border-radius: var(--radius); overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+.vsl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vsl.empty { display: grid; place-content: center; gap: 12px; text-align: center; color: var(--muted); }
+.vsl .play { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: var(--teal); color: #fff; font-size: 26px; }
+.apply-card { max-width: 680px; margin: 0 auto; padding: 34px 32px; border: 1px solid var(--soft-line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.apply-card .field { margin-bottom: 18px; }
+.apply-card label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 16px; }
+.apply-card input, .apply-card select { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+.apply-card input:focus, .apply-card select:focus { outline: 2px solid var(--bright); outline-offset: 1px; border-color: var(--bright); }
+.apply-card .field.bad input, .apply-card .field.bad select { border-color: var(--red); }
+.apply-card .form-note { margin: 6px 0 18px; color: var(--muted); font-size: 15px; }
+.apply-card .btn { width: 100%; }
+.apply-result { text-align: center; }
+.apply-result p { color: var(--muted); }
+.apply-result .btn { margin-top: 10px; }
+@media (max-width: 640px) { .apply-card { padding: 24px 20px; } }
+#apply { scroll-margin-top: 90px; }

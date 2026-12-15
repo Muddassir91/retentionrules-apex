@@ -5,6 +5,7 @@ Edit copy in this file, run it, and every page plus the shared header and
 footer update together. It also runs the Flesch-Kincaid copy gate per page.
 """
 import html as htmllib
+import os
 import pathlib
 import re
 import subprocess
@@ -226,7 +227,8 @@ NAV = [("SaaS", "/saas/"), ("Ecommerce", FLOWS), ("Coaches", "/coaches/"),
 def header(path, book):
     links = "".join(
         f'<a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a>' for t, h in NAV)
-    button = btn("Book a call", book) if book else ""
+    label = "Check if you qualify" if book and book.startswith("#") else "Book a call"
+    button = btn(label, book) if book else ""
     return f'''<header class="site-head"><div class="wrap head-row">
 <a class="brand" href="/"><img src="/images/rr-mark.png" alt="" width="44" height="44">Retention Rules</a>
 <nav class="nav" aria-label="Main">{links}{button}</nav>
@@ -266,6 +268,8 @@ def page(path, title, desc, body, book=None):
     schema = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization",'
               f'"name":"Retention Rules","url":"{SITE}/","logo":"{SITE}/images/rr-logo.png",'
               '"founder":{"@type":"Person","name":"Muddassir Abdur Rub"}}</script>') if path == "/" else ""
+    extra = ('<link rel="stylesheet" href="/css/coaches.css">\n<script src="/js/coaches.js" defer></script>\n'
+             if path == "/coaches/" else "")
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -292,7 +296,7 @@ def page(path, title, desc, body, book=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
-{schema}
+{extra}{schema}
 </head>
 <body>
 {header(path, book)}
@@ -451,7 +455,7 @@ SAAS = hero(
     btn("Book a free audit call", BOOK),
     ("$2.4M+ in SaaS email revenue", "Revenue per lead doubled", "Free leak audit in 48 hours"),
 ) + logostrip() + sec(
-    head("Sound familiar?", "Where <em>the money leaks.</em>", "You paid to get each of these people. Each one is still on your list.")
+    head("Does this sound familiar?", "Where <em>the money leaks.</em>", "You paid to get each of these people. Each one is still on your list.")
     + cards(
         ("", "Trials end with no sale", "People try the product. Then the trial ends and they go quiet."),
         ("", "Users never set it up", "They pay, then never get to the first win. They cancel soon after."),
@@ -538,41 +542,122 @@ SAAS = hero(
 )
 
 # ---------------------------------------------------------------- COACHES
-# Reader: solution aware. Lead: promise lead (Muddassir's headline), then explain the offer.
+# Reader: coaches and experts with 5,000+ subscribers and a program that sells,
+# mostly cold traffic from outreach. Lead: promise lead. Headline rule (his):
+# tangible outcome, shortest specific time, negative risk, audience named above
+# the fold. Every button goes to the application form at #apply, and the form
+# shows the booking calendar only to lists that fit.
+# Set VSL_EMBED to the video's embed URL once the video is recorded. Until then
+# the video block is left out of the live page (set RR_PREVIEW=1 to see its slot).
+VSL_EMBED = ""
+COACH_FORM_ENDPOINT = ""   # where application answers are posted (Zapier, Make, Formspree...)
+APPLY = "#apply"
+
+
+def vsl_block():
+    if VSL_EMBED:
+        frame = (f'<div class="vsl"><iframe src="{VSL_EMBED}" title="How a Post-paid Promo Campaign works" '
+                 'allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>')
+    elif os.environ.get("RR_PREVIEW"):
+        frame = ('<div class="vsl empty"><span class="play" aria-hidden="true">&#9654;</span>'
+                 '<p>The video goes here once it is recorded.</p></div>')
+    else:
+        return ""
+    return sec(head("Watch this first", "How one promo turns a quiet list <em>into a payday.</em>",
+                    "A short video on how it works, what it costs you and who it fits.") + frame, "tight vsl-sec")
+
+
+def apply_form():
+    sel = lambda name, label, opts: (
+        f'<div class="field"><label for="c-{name}">{label}</label><select id="c-{name}" name="{name}" required>'
+        '<option value="">Choose one</option>' + "".join(f'<option value="{v}">{t}</option>' for v, t in opts)
+        + '</select></div>')
+    def txt(name, label, kind="text", ph=""):
+        place = f' placeholder="{ph}"' if ph else ""
+        return (f'<div class="field"><label for="c-{name}">{label}</label>'
+                f'<input id="c-{name}" name="{name}" type="{kind}"{place} required></div>')
+    fields = (
+        txt("name", "Your name")
+        + txt("email", "Your email", "email")
+        + txt("site", "Your website or main social link", "url", "https://")
+        + sel("list_size", "How many people are on your email list?",
+              [("under5k", "Under 5,000"), ("5k-10k", "5,000 to 10,000"), ("10k-25k", "10,000 to 25,000"), ("25k+", "More than 25,000")])
+        + sel("platform", "Which email tool do you use?",
+              [(x, x) for x in ("Kit", "Kajabi", "Klaviyo", "GoHighLevel", "Mailchimp", "ActiveCampaign", "Other")])
+        + txt("program", "Which program would you promote, and what does it cost?", "text", "Example: my 8-week course, $997")
+        + sel("revenue", "Roughly how much does your business make each month?",
+              [("under10k", "Under $10,000"), ("10k-50k", "$10,000 to $50,000"), ("50k-100k", "$50,000 to $100,000"), ("100k+", "More than $100,000")])
+        + sel("last_promo", "When did you last send a promo to your list?",
+              [("30d", "In the last 30 days"), ("1-6m", "1 to 6 months ago"), ("6m+", "More than 6 months ago"), ("never", "Never")])
+        + sel("ready", "Are you open to selling to your list in the next 30 days?",
+              [("yes", "Yes, if the plan makes sense"), ("later", "Not yet, maybe later")])
+    )
+    ok = ('<div class="apply-result ok" hidden><h3>Your list looks like a fit.</h3>'
+          '<p>Pick a time below, and on the call we look at your list and your program and plan your first promo together.</p>'
+          + btn("Pick a time for your call", BOOK_COACH) + '</div>')
+    later = ('<div class="apply-result later" hidden><h3>Thank you for your answers.</h3>'
+             '<p>A promo works best once a list passes 5,000 people who know you and a program is already selling, '
+             'so I suggest growing those first. The free newsletter shares what is working for coaches right now.</p>'
+             + btn("Read the newsletter", LETTERS, ghost=True) + '</div>')
+    return sec(
+        head("Apply", "See if your list <em>qualifies.</em>",
+             "Answer a few quick questions, and if your list fits, you pick a time for a free promo plan call right away.")
+        + f'<div class="apply-card"><form id="coach-apply" data-endpoint="{COACH_FORM_ENDPOINT}" novalidate>{fields}'
+        + '<p class="form-note">I only use your answers to prepare for our call.</p>'
+        + '<button class="btn" type="submit">See if my list qualifies</button></form>' + ok + later + '</div>',
+        "panel", id="apply")
+
+
 COACHES = hero(
-    "For coaches and experts with a list or a following",
-    "Generate an extra <em>$20,000 to $200,000</em> within 10 days with my Post-paid Promo Campaigns.",
-    "No retainer. No setup fee. You pay only from the sales the campaign makes.",
-    btn("Book a call", BOOK_COACH),
-    ("$1.25M+ from promo emails", "Nothing upfront", "Your list stays yours"),
-) + logostrip() + sec(
-    head("Sound familiar?", "Your list sits quiet <em>between launches.</em>", "You built the list. Most months, it makes nothing.")
+    "For coaches and experts with 5,000+ email subscribers and a program that already sells",
+    "Make an extra <em>$20,000 to $200,000</em> from your email list in 10 days, or pay nothing and keep every email I wrote.",
+    "I plan, write and launch one promo to the subscribers you already have, in your voice, and I only get paid from the sales it brings in.",
+    btn("Check if your list qualifies", APPLY),
+    ("$1.25M+ from promo emails", "Nothing upfront", "Every email stays yours"),
+) + vsl_block() + logostrip() + sec(
+    head("The proof", "$615,355 from three <em>Black Fridays.</em>",
+         "These promos went to a list of coaches at Passion.io, and short promos between launches made another $643,381.")
+    + stats(("$615,355", "from three Black Fridays"), ("$256,094", "in 30 days, the record year"), ("$643,381", "from short promos"))
+    + '<div class="split mt">' + bars("Black Friday email revenue", [("2023", 168311, "$168,311"), ("2024", 256094, "$256,094"), ("2025", 190950, "$190,950")], "From the Slack message beside this chart.")
+    + shot("olly-full.jpg", OLLY_ALT) + '</div>' + action('<a href="/case-studies/coaches/">See the emails in the case study</a>')
+) + sec(
+    head("Does this sound familiar?", "Your list sits quiet <em>between launches.</em>",
+         "You spent years building a list of 5,000 or more people, and most months it makes nothing.")
     + cards(
-        ("", "You only email to launch", "Your people hear from you a few times a year. Then you wonder why they don't buy."),
-        ("", "Promos feel pushy", "So you skip them. The money stays on the table."),
-        ("", "No time to write one", "You coach all week. A full campaign never makes it to the top of the list."),
-        ("", "Retainers cost first", "You pay a writer every month, whether the emails sell or not."),
-        cols="two", numbered=True)
+        ("", "You only email when you launch", "Your people hear from you a few times a year, so when you finally ask them to buy, many have forgotten why they joined."),
+        ("", "Promos feel pushy to you", "So you skip them, and the money your subscribers were ready to spend goes to someone who asked."),
+        ("", "You have no time to write one", "You coach all week, and a full campaign never makes it to the top of your list."),
+        ("", "Retainers ask you to pay first", "You pay a writer every month whether the emails sell or not, so you carry all the risk."),
+        cols="two", numbered=True), "panel"
 ) + sec(
-    head("The offer", "What is a <em>Post-paid Promo Campaign?</em>", "I come up with the idea, write the campaign and launch it on your email list and socials. I work on commission only.")
-    + compare("A normal retainer", ["You pay each month", "You pay if it flops", "You carry the risk"],
-              "A Post-paid Promo", ["Nothing upfront", "No sales, no bill", "I carry the risk"]), "panel"
+    head("What a quiet list costs", "One promo, <em>on paper.</em>",
+         "Here is simple math for a list your size, as an example and not a promise.")
+    + steps(("5,000 subscribers", "People who already chose to hear from you."),
+            ("1 in 100 buys", "A small share of a list that already trusts you."),
+            ("A $497 program", "An offer you already sell today."),
+            ("$24,850 in sales", "From one promo, before a single new person joins your list."))
+    + action("", "Change any number and the math still says the same thing, because the money is already sitting on your list.")
 ) + sec(
-    head("Myths busted", "Five reasons coaches <em>skip promos.</em>", "None of them hold up.")
+    head("The offer", "What is a <em>Post-paid Promo Campaign?</em>",
+         "I come up with the idea, write the campaign and launch it on your email list and socials, and I work on commission only.")
+    + compare("A normal retainer", ["You pay every month", "You pay even if it flops", "You carry the risk"],
+              "A Post-paid Promo", ["Nothing upfront", "No sales means no bill", "I carry the risk", "Every email stays yours"]), "panel"
+) + sec(
+    head("Myths busted", "Five reasons coaches <em>skip promos.</em>", "None of them hold up once you look closer.")
     + myths(
-        ("Promos burn out my list.", "Each email gives people something. Even those who do not buy are glad they read it."),
-        ("I need a new product first.", "Your birthday, a new bonus or the end of the year is reason enough. The program stays the same."),
-        ("Black Friday is for stores.", "Three Black Fridays to a list of coaches made $615,355."),
-        ("Good marketing needs a retainer.", "Here you pay nothing upfront. No sales, no bill."),
-        ("It won't sound like me.", "Every email is written in your voice. You read it and say yes or no."),
+        ("Promos burn out my list.", "Each email gives people something useful, so even those who don't buy are glad they read it."),
+        ("I need a new product first.", "Your birthday, a new bonus or the end of the year is reason enough, and the program stays the same."),
+        ("Black Friday is for stores.", "Three Black Fridays sent to a list of coaches made $615,355."),
+        ("Good marketing needs a retainer.", "Here you pay nothing upfront, and if the promo sells nothing, you owe nothing."),
+        ("It won't sound like me.", "I study your emails, videos and client stories first, and you approve every line before it goes out."),
     )
 ) + sec(
-    head("What you get", "The whole promo. <em>Done for you.</em>")
+    head("What you get", "The whole promo, <em>done for you.</em>")
     + cards(
-        ("", "The idea", "A real reason for your people to buy this week."),
-        ("", "The emails and posts", "All of it is written in your voice."),
-        ("", "The launch", "I load it into your email tool and get it live."),
-        ("", "A page check", "I can review your sales page before the promo starts."),
+        ("", "The idea", "A real reason for your people to buy this week, built around one program you already sell."),
+        ("", "The research", "Your buyers' own words, pulled from your reviews, comments and client stories."),
+        ("", "The emails and posts", "A warm-up and the main sale, written in your voice and delivered in one Google Doc."),
+        ("", "The launch", "Once you approve the copy, I load it into your email tool and get it live."),
         cols="four", numbered=True), "panel"
 ) + sec(
     head("Pick your moment", "Three kinds <em>of promo.</em>", "We pick the one that fits your month.")
@@ -583,45 +668,42 @@ COACHES = hero(
     )
 ) + sec(
     head("How it runs", "Your only job is <em>to read it.</em>")
-    + steps(("We talk", "We go over your list, your offer and your dates."),
-            ("I build it", "I write the promo. You can say no at any time."),
-            ("It runs", "A few short emails warm up the list. Then it goes live for 5 to 7 days."),
-            ("You get paid first", "When it ends, we look at the sales. I bill my commission on the cash you got.")), "panel"
+    + steps(("We talk", "We go over your list, your best-selling program and your dates."),
+            ("I build it", "Within 5 days of our call, you get the idea and every email to read, and you can say no at any time."),
+            ("It runs", "A few warm-up emails wake the list up, then the sale stays open for 5 to 7 days."),
+            ("You get paid first", "When it ends, we look at the sales in your own records, and I bill my commission on the cash you collected.")), "panel"
 ) + sec(
-    head("The proof", "$615,355 from three <em>Black Fridays.</em>", "These promos went to a list of coaches at Passion.io. Short promos made another $643,381.")
-    + stats(("$615,355", "from three Black Fridays"), ("$256,094", "in 30 days, the record year"), ("$643,381", "from short promos"))
-    + '<div class="split mt">' + bars("Black Friday email revenue", [("2023", 168311, "$168,311"), ("2024", 256094, "$256,094"), ("2025", 190950, "$190,950")], "From the Slack message beside this chart.")
-    + shot("olly-full.jpg", OLLY_ALT) + '</div>' + action('<a href="/case-studies/coaches/">See the emails in the case study</a>')
-) + sec(
-    head("What clients say", "From the founder <em>who saw it work.</em>") + quotes("matt", "brain", "kit", "ayman"), "panel"
+    head("What clients say", "From the people <em>who saw it work.</em>") + quotes("matt", "kit")
 ) + sec(
     founder("I'm a doctor turned full-time direct response marketer.",
-            "At Passion.io, I wrote Black Friday emails for a list of coaches.",
-            "I learned that a list does not get tired of good emails. It gets tired of the same email.",
-            "So each promo starts with a real reason to buy. Then each email gives your people something, even if they don't buy.",
-            "I only get paid if it works. That keeps me honest.",
-            button=btn("Book a call", BOOK_COACH))
+            "At Passion.io, I wrote the Black Friday emails that went to a list of coaches.",
+            "I learned that a list does not get tired of good emails, it gets tired of the same email.",
+            "So each promo starts with a real reason to buy, and each email gives your people something even if they don't buy.",
+            "I only get paid if it works, and that keeps me honest.",
+            button=btn("Check if your list qualifies", APPLY)), "panel"
 ) + sec(
-    head("Is this for you?", "Who <em>this is for.</em>", "A promo needs people to talk to.")
-    + compare("Not a fit", ["No list and no following", "No proven program", "Your people do not know you yet"],
-              "A good fit", ["An email list or a real following", "A program that sells without you on a call", "People who already trust you"]), "panel"
+    head("Is this for you?", "Who <em>this is for.</em>", "A promo needs people who already know and trust you.")
+    + compare("Not a fit", ["Fewer than 5,000 email subscribers", "No program that sells today", "You want a list built from zero"],
+              "A good fit", ["5,000+ subscribers who know you", "A program that already sells every month", "You're open to selling to your list"])
 ) + sec(
     head("Questions", "What coaches <em>ask first.</em>") + faq(
-        ("What does it cost?", "Nothing upfront. I take a commission on the sales from the promo. We go over the numbers on the call."),
-        ("What if it makes no sales?", "You owe me nothing."),
-        ("What stays mine?", "I only earn on sales from my promo, during the promo. Every sale after it ends is yours. Every upsell is yours too."),
-        ("Will this burn out my list?", "No. Each email gives people something, so even those who do not buy are glad they read it."),
-        ("Do you build sales pages?", "No. I write the promo and review your page. The page stays yours."),
-        ("How much work is it for me?", "You read the copy and say yes or no."),
-    )
+        ("What does it cost?", "There's nothing to pay upfront, because I take a commission on the sales from the promo, and we go over the numbers on the call."),
+        ("What if it makes no sales?", "You owe me nothing, and you keep every email I wrote."),
+        ("How are sales tracked?", "Inside the tools you already use, like your payment, store or CRM records, so you see the results yourself."),
+        ("Which sales stay mine?", "I only earn on sales from my promo during the promo, so every sale after it ends is yours, and so is every upsell."),
+        ("Will this burn out my list?", "No, because each email gives people something, so even those who don't buy are glad they read it."),
+        ("What happens on the call?", "We look at your list, your best-selling program and how you promote today, and you leave with a clear plan whether or not we work together."),
+        ("How much work is it for me?", "You read the copy and say yes or no, and I handle the rest."),
+        ("Do you build sales pages?", "No, I write the promo and review your page, and the page stays yours."),
+    ), "panel"
 ) + two_choice(
     "See what your list can do <em>in 10 days.</em>",
-    "Book a call. We will look at your list and your offer, and pick your first promo.",
-    ("Wait for the next launch", "Your list stays quiet. The money from this month stays on the table."),
-    ("Run a promo with no risk", "I write it, launch it and get paid only from the sales. No sales, no bill."),
-    btn("Book a call", BOOK_COACH),
+    "Answer a few quick questions, and if your list fits, we plan your first promo together on a free call.",
+    ("Wait for the next launch", "Your list stays quiet, and the money it could make this month stays on the table."),
+    ("Run a promo with no risk", "I write it, launch it and get paid only from the sales, and if nothing sells, you owe nothing."),
+    btn("Check if your list qualifies", APPLY),
     "The range is a goal and depends on your list, your offer and your audience. It is not a guarantee. The Black Friday numbers above came in over 30 days.",
-)
+) + apply_form()
 
 # ---------------------------------------------------------------- CASE STUDIES
 CASES = hero(
@@ -873,7 +955,7 @@ NOT_FOUND = hero(
 PAGES = {
     "/": ("Retention Rules", "Most growth comes from the customers you already have. Retention Rules helps businesses at $250K to $1M a year earn more from the leads and customers they already paid for.", HOME, None),
     "/saas/": ("Retention for SaaS", "Retention Rules finds where your SaaS users drop off and writes the emails that bring them back. Within 48 hours, you get a list of 3 to 5 places you are losing money.", SAAS, BOOK),
-    "/coaches/": ("Post-paid Promo Campaigns for Coaches", "Generate an extra $20,000 to $200,000 within 10 days with Post-paid Promo Campaigns. No retainer. No setup fee. Commission only.", COACHES, BOOK_COACH),
+    "/coaches/": ("Post-paid Promo Campaigns for Coaches", "For coaches with 5,000+ email subscribers: make an extra $20,000 to $200,000 from your list in 10 days with a Post-paid Promo Campaign, or pay nothing and keep every email.", COACHES, APPLY),
     "/case-studies/": ("Case Studies", "SaaS, ecommerce and coaching case studies from Retention Rules, with the numbers and the screens behind them.", CASES, None),
     "/case-studies/saas/": ("Passion.io Case Study", "How Passion.io took revenue per lead from $13 to $27 on the same traffic, with $2,442,707 in email revenue.", CASE_SAAS, BOOK),
     "/case-studies/webinar/": ("Webinar Follow Up Case Study", "How webinar follow up emails brought in $1,115,407 at Passion.io.", CASE_WEBINAR, BOOK),
