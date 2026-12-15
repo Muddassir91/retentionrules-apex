@@ -37,8 +37,8 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 6. Retest share previews on the live URLs.
 
 ## Workshop funnel (added December 15, 2026)
-- Pages: /workshop/ (sales page), /workshop/thank-you/ (after checkout), /workshop/call/ (application for the done-for-you promo, shown at the end of the workshop).
+- Pages: /workshop/ (sales page), /workshop/checkout/ (ticket choice, contact summary and the Whop checkout built in), /workshop/thank-you/ (after checkout), /workshop/call/ (application for the done-for-you promo, shown at the end of the workshop).
 - Copy and settings live in `_build/workshop.py`. Run `python3 _build/workshop.py`. Styles in `css/workshop.css`, behaviour in `js/workshop.js`.
 - The pages are noindex and stay out of the nav and sitemap until launch. Placeholders are in [square brackets]; the build prints the ones left.
-- Whop checkout links, the form endpoint, the date and the video embed are set at the top of `_build/workshop.py`.
+- Whop plan ids, the form endpoint, the date and the video embed are set at the top of `_build/workshop.py`.
 - Never show the commission rate on these pages.

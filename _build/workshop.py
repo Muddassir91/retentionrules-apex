@@ -25,6 +25,8 @@ PRICE_STD, PRICE_VIP, UPGRADE = 47, 97, 50
 WHOP_STD = "[WHOP STANDARD CHECKOUT LINK]"   # paste the Whop links here
 WHOP_VIP = "[WHOP VIP CHECKOUT LINK]"
 WHOP_UPGRADE = "[WHOP VIP UPGRADE LINK]"
+WHOP_PLAN_STD = "[WHOP STANDARD PLAN ID]"     # plan ids for the checkout built into /workshop/checkout/
+WHOP_PLAN_VIP = "[WHOP VIP PLAN ID]"
 FORM_ENDPOINT = "[FORM ENDPOINT]"            # where opt-ins and answers are sent
 SUPPORT = "[support email]"
 SENDER = "[sender email]"
@@ -107,7 +109,7 @@ def shell(path, title, desc, main, with_optin=False):
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/workshop.css">
 </head>
-<body data-start="{START_ISO}" data-endpoint="{FORM_ENDPOINT}" data-vip="{WHOP_VIP}" data-std="{WHOP_STD}" data-book="{BOOK_COACH}">
+<body data-start="{START_ISO}" data-endpoint="{FORM_ENDPOINT}" data-vip="{WHOP_VIP}" data-std="{WHOP_STD}" data-book="{BOOK_COACH}" data-plan-vip="{WHOP_PLAN_VIP}" data-plan-std="{WHOP_PLAN_STD}">
 <header class="topbar"><div class="wrap"><a class="brand" href="/"><img src="/images/rr-mark.png" alt="" width="36" height="36">Retention Rules</a></div></header>
 <main>
 {main}
@@ -142,7 +144,6 @@ OPTIN = f'''<dialog class="optin" id="optin" aria-labelledby="optin-title">
 <select id="o-list" name="list_size" required><option value="">Choose one</option><option value="under-2k">Under 2,000</option><option value="2k-5k">2,000 to 5,000</option><option value="5k-20k">5,000 to 20,000</option><option value="20k+">Over 20,000</option></select></div>
 <div class="field"><label for="o-phone">Phone number (optional, for a reminder text)</label><input id="o-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 201 555 0123"></div>
 <button class="cta" type="submit"><span class="main">Continue to checkout</span></button>
-<p class="form-msg">Checkout opens here once the Whop links are added to the page settings.</p>
 <p class="fine">We'll email your Zoom link and reminders. If you add your phone, we may text you a reminder before the workshop. Reply STOP to opt out of texts, or use the link in any email to unsubscribe. See our <a href="[privacy policy link]">privacy policy</a>.</p>
 </form>
 </div>
@@ -439,9 +440,50 @@ CALL = f'''<section class="hero"><div class="wrap">
 </div></section>'''
 
 
+# ------------------------------------------------------------------ CHECKOUT PAGE
+VIP_ITEMS = [f"{LENGTH_HOURS}-hour live workshop with {HOST.split()[0]}", "The 10-Day Promo Planner", "Lifetime replay of the full workshop",
+             "Slides and a searchable transcript", "The 10-day promo email skeleton", "The subject line bank",
+             "The daily numbers checklist", f"${PRICE_VIP} credit toward your first done-for-you promo"]
+STD_ITEMS = [f"{LENGTH_HOURS}-hour live workshop with {HOST.split()[0]}", "The 10-Day Promo Planner", "7-day replay of the full workshop"]
+
+CHECKOUT = f'''<section class="co"><div class="wrap">
+<div class="co-top"><a href="/workshop/">&larr; Back to the workshop</a><ol class="co-steps" aria-label="Checkout progress"><li class="done"><i>1</i>Your details</li><li class="now"><i>2</i>Payment</li></ol><span class="secure">Secure checkout</span></div>
+<span class="eyebrow">{WORKSHOP}</span>
+<h1 class="co-title">Complete your order</h1>
+<p class="muted">{DAY} &middot; {TIME} &middot; Live on Zoom</p>
+<div class="co-grid">
+<div class="co-main">
+<section class="co-card"><h2>1. Choose your ticket</h2>
+<label class="pick"><input type="radio" name="t" value="vip" checked><span><b>VIP <i class="badge">Best value</i></b><small>Live + lifetime replay + full toolkit</small></span><strong>${PRICE_VIP}</strong></label>
+<label class="pick"><input type="radio" name="t" value="std"><span><b>Standard</b><small>Live + 7-day replay + planner</small></span><strong>${PRICE_STD}</strong></label>
+</section>
+<section class="co-card"><div class="co-row"><h2>2. Your contact info</h2><a class="ghost-cta small" href="/workshop/#tickets" data-edit>Edit details</a></div>
+<dl class="contact"><dt>Full name</dt><dd data-c="name">[from the pop-up]</dd><dt>Email address</dt><dd data-c="email">[from the pop-up]</dd><dt>Email list size</dt><dd data-c="list_size">[from the pop-up]</dd></dl>
+</section>
+<section class="co-card"><h2>3. Payment details</h2>
+<div class="whop-slot" data-whop-slot><p>Whop's checkout loads here once the plan ids are added.</p></div>
+<p class="fine">Payments are processed securely by Whop.</p>
+</section>
+</div>
+<aside class="co-side">
+<div class="order"><div class="co-row"><h2>Your order</h2><span class="eyebrow" data-ticket-label style="margin:0">VIP ticket</span></div>
+<ul class="checks" data-items-vip>{"".join(f"<li>{x}</li>" for x in VIP_ITEMS)}</ul>
+<ul class="checks" data-items-std hidden>{"".join(f"<li>{x}</li>" for x in STD_ITEMS)}</ul>
+<div class="total"><div><strong>Total due today</strong><small>One-time payment. Any taxes show at checkout.</small></div><b data-total>${PRICE_VIP}</b></div></div>
+<div class="side-card">{timer()}</div>
+<div class="side-card mintcard"><h3>The no-risk, 10x value guarantee</h3><p>Attend live or watch the replay. If it isn't worth 10 times your ticket, email us within 7 days for a full refund.</p></div>
+</aside>
+</div>
+</div></section>
+<section class="band mint"><div class="wrap">
+{head("Proof", "What happens when coaches finally <em>sell to their list</em>")}
+''' + WINS[WINS.index('<div class="wall">'):]
+
+
 def main():
     pages = {
         "/workshop/": (WORKSHOP, "A live workshop for coaches and creators: turn the email list you already have into a 10-day promo that sells.", SALES, True),
+        "/workshop/checkout/": ("Complete your order", "Choose your ticket and pay securely with Whop.", CHECKOUT, False),
         "/workshop/thank-you/": ("You're in", "Three quick steps before the workshop.", THANKS, False),
         "/workshop/call/": ("Apply for a promo planning call", "For workshop attendees who want the promo done for them.", CALL, False),
     }
@@ -453,7 +495,7 @@ def main():
         out.write_text(shell(path, title, desc, main_html, optin), encoding="utf-8")
         print("built", path)
     (ROOT / "workshop" / "workshop.ics").write_text(ICS, encoding="utf-8")
-    left = sorted(set(re.findall(r"\[[^\]<>]{3,60}\]", SALES + THANKS + CALL + OPTIN + FOOT)))
+    left = sorted(set(re.findall(r"\[[^\]<>]{3,60}\]", SALES + CHECKOUT + THANKS + CALL + OPTIN + FOOT)))
     print("placeholders still to fill:", ", ".join(left))
 
 

@@ -58,14 +58,58 @@
       e.preventDefault();
       var t = ticketField.value;
       var link = t === "vip" ? cfg.vip : cfg.std;
+      try {
+        sessionStorage.setItem("rr_ws", JSON.stringify({
+          name: form.querySelector("[name=name]").value,
+          email: form.querySelector("[name=email]").value,
+          list_size: form.querySelector("[name=list_size]").selectedOptions[0].text,
+          ticket: t
+        }));
+      } catch (err) {}
       send(form, { step: "optin" }).then(function () {
-        if (isLink(link)) {
-          var email = encodeURIComponent(form.querySelector("[name=email]").value);
-          window.location.href = link + (link.indexOf("?") > -1 ? "&" : "?") + "email=" + email;
-        } else {
-          form.querySelector(".form-msg").classList.add("show");
-        }
+        window.location.href = "/workshop/checkout/?t=" + t;
       });
+    });
+  }
+
+  /* Checkout: ticket switch, contact summary and the Whop embed */
+  var co = document.querySelector(".co");
+  if (co) {
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem("rr_ws") || "{}"); } catch (err) {}
+    co.querySelectorAll("[data-c]").forEach(function (el) {
+      var v = saved[el.getAttribute("data-c")];
+      if (v) el.textContent = v;
+    });
+    var plans = { vip: body.getAttribute("data-plan-vip"), std: body.getAttribute("data-plan-std") };
+    var prices = { vip: co.querySelector("input[value=vip]").parentNode.querySelector("strong").textContent,
+                   std: co.querySelector("input[value=std]").parentNode.querySelector("strong").textContent };
+    var slot = co.querySelector("[data-whop-slot]");
+    function pick(t) {
+      co.querySelector("input[value=" + t + "]").checked = true;
+      co.querySelector("[data-items-vip]").hidden = t !== "vip";
+      co.querySelector("[data-items-std]").hidden = t !== "std";
+      co.querySelector("[data-ticket-label]").textContent = t === "vip" ? "VIP ticket" : "Standard ticket";
+      co.querySelector("[data-total]").textContent = prices[t];
+      var plan = plans[t] || "";
+      if (/^plan_/.test(plan)) {
+        slot.innerHTML = "";
+        var d = document.createElement("div");
+        d.setAttribute("data-whop-checkout-plan-id", plan);
+        if (saved.email) d.setAttribute("data-whop-checkout-prefill-email", saved.email);
+        d.setAttribute("data-whop-checkout-theme", "light");
+        slot.appendChild(d);
+        if (!document.getElementById("whop-loader")) {
+          var s = document.createElement("script");
+          s.id = "whop-loader"; s.async = true; s.src = "https://js.whop.com/static/checkout/loader.js";
+          document.body.appendChild(s);
+        } else if (window.wco && window.wco.reload) { window.wco.reload(); }
+      }
+    }
+    var start = (location.search.match(/[?&]t=(vip|std)/) || [])[1] || saved.ticket || "vip";
+    pick(start);
+    co.querySelectorAll("input[name=t]").forEach(function (r) {
+      r.addEventListener("change", function () { pick(r.value); });
     });
   }
 
