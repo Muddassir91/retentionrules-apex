@@ -32,6 +32,8 @@ SUPPORT = "[support email]"
 SENDER = "[sender email]"
 BOOK_COACH = "https://calendar.app.google/AQSuMFqLSSZbnqQTA"
 VSL_EMBED = ""                               # paste the video embed URL here
+SEATS = "[100]"                              # live seats, a real cap (for example your Zoom limit)
+NEXT_RUN = "[April 2027]"                    # the earliest the next workshop could run
 
 
 # ------------------------------------------------------------------ BUILDING BLOCKS
@@ -155,11 +157,15 @@ TICKET_SMALL_VIP = f"VIP ${PRICE_VIP} &middot; Live + lifetime replay + full too
 TICKET_SMALL_STD = f"Standard ${PRICE_STD} &middot; Live + 7-day replay + planner"
 
 HERO = f'''<section class="hero"><div class="wrap">
-<p class="pill"><span class="dot"></span>{LENGTH_HOURS}-hour live workshop &middot; {DAY} &middot; {TIME}</p>
-<h1>Stop fixing your ads, your content and your next launch. <em>Sell to your list.</em></h1>
+<p class="pill"><span class="dot"></span>For coaches and creators with 5,000+ email subscribers</p>
+<h1>Stop posting more content and chasing new followers. <em>Get paid by the list you already have.</em></h1>
+<p class="sub">In one {LENGTH_HOURS}-hour live workshop, learn the <strong>{METHOD}</strong> and leave with a promo you can start sending on Monday, the same process that can bring in an extra <strong>$20,000 to $200,000 from your email list within 10 days</strong>, without ads, new content or a new course.</p>
+<p class="when-pill">Live on Zoom &middot; {DAY} &middot; {TIME}</p>
 {vsl()}
-<div class="cta-row">{cta("Join the workshop", ticket="vip")}</div>
-<p class="lede">In one {LENGTH_HOURS}-hour live workshop, learn the exact <strong>{METHOD}</strong> behind more than $4M in email revenue for coaches and creators, and watch me pull up real coaching emails live on screen and rebuild quiet newsletters into 10-day promos that subscribers actually buy from (even if your list hasn't bought anything in months).</p>
+<div class="cta-row">{cta("Save my seat", ticket="vip")}</div>
+<p class="scarcity"><span class="dot"></span>Only {SEATS} live seats, and the next workshop won't run before {NEXT_RUN}</p>
+<div class="trustline"><span>$4M+ from email for coaches and creators</span><span>No ads or new content needed</span><span>Full refund if it isn't worth 10x your ticket</span></div>
+<p class="lede">You'll learn the exact process behind more than $4M in email revenue for coaches and creators, and watch me pull up real coaching emails live on screen and rebuild quiet newsletters into 10-day promos that subscribers actually buy from (even if your list hasn't bought anything in months).</p>
 {timer()}
 <p class="host">Hosted live by <strong>{HOST}</strong> (Founder, Retention Rules &middot; $4M+ in tracked email revenue using this exact process)</p>
 <div class="hero-points">{checks(
@@ -169,31 +175,31 @@ HERO = f'''<section class="hero"><div class="wrap">
 </div></section>'''
 
 DIAGNOSIS = f'''<section class="band mint"><div class="wrap">
-{head("The wrong diagnosis", "You don't have a traffic problem. You have a <em>sleeping list</em> problem.")}
+{head("The wrong diagnosis", "You don't have an audience problem. You have a <em>sleeping list</em> problem.")}
 <div class="prose">
 <p>Most coaches I talk to have already done the hard part. They have thousands of subscribers, an offer that has sold, and a newsletter that goes out most weeks.</p>
 <p>Here's what one creator platform's list did once it was treated as a sales channel and not just a newsletter:</p>
 </div>
 <div class="mid"><div class="stat-row">
 <div class="stat-card"><b>$2,442,707</b><span>in email revenue from one list of coaches and creators, 2023 to 2025.</span></div>
-<div class="stat-card"><b>$13 to $27</b><span>revenue per lead, on the same traffic, once the emails started selling.</span></div>
+<div class="stat-card"><b>$13 to $27</b><span>revenue per subscriber, on the same list, once the emails started selling.</span></div>
 <div class="stat-card"><b>3.5x</b><span>newsletter revenue on the same list, with no discounts.</span></div>
 </div></div>
 <div class="prose">
 <p>The list was the same, and so were the subscribers. What changed was what the emails asked people to do.</p>
 <p>Now look at what almost every coach does instead:</p>
 {checks(
-    "<strong>Their last launch did half of the one before &rarr;</strong> so they spend more on ads to refill the list.",
+    "<strong>Their last launch did half of the one before &rarr;</strong> so they post more content and chase new followers to refill the list.",
     "<strong>Their open rates slide &rarr;</strong> so they send less often, and the list goes even colder.",
     "<strong>Sales go quiet between launches &rarr;</strong> so they build a brand new course nobody asked for.",
     "<strong>They finally run a promo &rarr;</strong> so they send &ldquo;50% off&rdquo; three times and teach the list to wait for the next discount.", cls="crosses")}
 <p><strong>Here is the blunt truth:</strong></p>
-<div class="callout"><p>Pouring new leads into a list you never sell to just means you <em>pay for the same subscribers twice.</em></p></div>
+<div class="callout"><p>Growing a list you never sell to just means you <em>work twice as hard for the same money.</em></p></div>
 <p>Almost every coach runs their list like a <strong>newsletter</strong>: helpful emails, a launch once or twice a year, and long months in between where thousands of people who already trust them hear about nothing they can buy.</p>
 <p>A newsletter keeps a list warm. <strong>A warm list only buys when it gets one clear offer, a real reason to act this week, and ten days of emails that sound like you.</strong></p>
 <p>Fix that one bottleneck, and the rest of your business gets easier:</p>
 {checks(
-    "Your list starts paying you inside 10 days, without a new ad, a new course or a new funnel.",
+    "Your list starts paying you inside 10 days, without more content, a new course or a new funnel.",
     "Launch months stop being the only good months on your calendar.",
     "You stop discounting to get sales, and start selling with bonuses and real deadlines.")}
 </div>
@@ -330,12 +336,12 @@ GF = f'''<section class="band"><div class="wrap"><div class="gf">
 
 CLOSE = f'''<section class="close"><div class="wrap">
 <span class="eyebrow" style="color:#5fe3d2">Two choices</span>
-<h2>One promo can pay for <em>your whole quarter.</em></h2>
+<h2>One promo to your list can pay for <em>your whole quarter.</em></h2>
 <div class="choices">
-<div class="choice"><span class="eyebrow">Choice one</span><h3>Keep feeding the list</h3><p>Spend the next six months buying more leads, posting more content and building the next course, while thousands of people who already trust you hear about nothing they can buy.</p></div>
+<div class="choice"><span class="eyebrow">Choice one</span><h3>Keep feeding the list</h3><p>Spend the next six months posting more content, chasing new followers and building the next course, while thousands of people who already trust you hear about nothing they can buy.</p></div>
 <div class="choice go"><span class="eyebrow">Choice two</span><h3>Sell to the list you have</h3><p>Spend {LENGTH_HOURS} focused hours on {DAY_SHORT} learning the exact {METHOD} that turns the list you already have into a sales event, and leave with your 10-day plan.</p></div>
 </div>
-<p class="date">{DAY} &middot; {TIME} &middot; Live on Zoom</p>
+<p class="date">{DAY} &middot; {TIME} &middot; Live on Zoom &middot; Only {SEATS} live seats</p>
 <div class="duo">{cta("Join the workshop", TICKET_SMALL_VIP, "vip")}{ghost("Join the workshop", TICKET_SMALL_STD, "std")}</div>
 {timer()}
 </div></section>'''
