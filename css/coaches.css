@@ -15,7 +15,7 @@
 .c-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; justify-items: center; }
 .c-hero-copy { max-width: 980px; text-align: center; }
 .c-hero .pill { display: block; max-width: 760px; margin: 0 auto 18px; font-size: 22px; }
-.c-hero h1 { max-width: 980px; margin-inline: auto; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.1; text-wrap: balance; }
+.c-hero h1 { max-width: 980px; margin-inline: auto; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.1; text-wrap: balance; }
 .c-hero .sub { margin: 22px auto 0; max-width: 680px; text-align: center; font-size: 20px; }
 .c-hero .btn { margin-top: 30px; min-height: 60px; padding: 0 30px; font-size: 18px; }
 .ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin: 24px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 16px; font-weight: 500; }
