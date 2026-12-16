@@ -166,3 +166,7 @@
   .mobile-cta .btn { width: 100%; min-height: 50px; }
   .page-coaches .site-foot { padding-bottom: 90px; }
 }
+
+/* Hero proof image: blurred Slack message with the Black Friday total magnified (Dec 16, 2026) */
+.page-coaches .hero-lens { width: 100%; max-width: 820px; margin: 0 auto; }
+.page-coaches .hero-lens img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }

@@ -566,13 +566,9 @@ def c_head(label, h2, sub=""):
 
 
 def c_hero():
-    bars_html = "".join(
-        f'<div class="hb"><span>{y}</span><i style="width:{w}%"></i><b>{v}</b></div>'
-        for y, w, v in (("2023", 66, "$168,311"), ("2024", 100, "$256,094"), ("2025", 75, "$190,950")))
-    card = ('<aside class="hero-proof"><span class="label">Real result</span>'
-            '<p class="big">$615,355</p><p class="what">from three Black Friday promos sent to one list of coaches</p>'
-            f'<div class="hbars">{bars_html}</div>'
-            '<p class="src">Numbers from Passion.io&rsquo;s own Slack report, shown further down this page.</p></aside>')
+    card = ('<figure class="hero-lens"><img src="/images/proof/black-friday-lens.jpg" '
+            'alt="Slack message from Passion.io, blurred, with the line Black Fridays: $615,355 magnified" '
+            'width="1100" height="802"></figure>')
     return ('<section class="c-hero"><div class="wrap"><div class="c-hero-grid"><div class="c-hero-copy">'
             '<p class="pill">For coaches and experts with a social audience, 5,000+ email subscribers and a program that already sells</p>'
             '<h1>How coaches are turning uncertain businesses into <em>$20K-$200K</em> in 10 days or&nbsp;less</h1>'
