@@ -574,9 +574,9 @@ def c_hero():
             f'<div class="hbars">{bars_html}</div>'
             '<p class="src">Numbers from Passion.io&rsquo;s own Slack report, shown further down this page.</p></aside>')
     return ('<section class="c-hero"><div class="wrap"><div class="c-hero-grid"><div class="c-hero-copy">'
-            '<p class="pill">For coaches and experts with 5,000+ email subscribers and a program that already sells</p>'
-            '<h1>Make an extra <em>$20,000 to $200,000</em> from your email list in 10 days, and pay nothing unless the promo makes you money.</h1>'
-            '<p class="sub">I\'ll install the promo system I\'ve used to generate over $4M for coaches and creators, and your email list becomes a source of sales within 10&nbsp;days.</p>'
+            '<p class="pill">For coaches and experts with a social audience, 5,000+ email subscribers and a program that already sells</p>'
+            '<h1>How coaches are turning uncertain businesses into <em>$20K-$200K</em> in 10 days or&nbsp;less</h1>'
+            '<p class="sub">I write and run a promo across your emails and socials, the same way I\'ve done it for coaches and creators, and you only pay from what it sells.</p>'
             f'{c_btn()}'
             '<ul class="ticks"><li>If the promo makes no sales, you owe nothing</li><li>One promo with no contract, and you can say no at any time</li><li>Your only job is reading the emails</li><li>$1.25M+ made from promo emails</li></ul>'
             f'</div>{card}</div></div></section>')
@@ -971,7 +971,7 @@ NOT_FOUND = hero(
 PAGES = {
     "/": ("Retention Rules", "Most growth comes from the customers you already have. Retention Rules helps businesses at $250K to $1M a year earn more from the leads and customers they already paid for.", HOME, None),
     "/saas/": ("Retention for SaaS", "Retention Rules finds where your SaaS users drop off and writes the emails that bring them back. Within 48 hours, you get a list of 3 to 5 places you are losing money.", SAAS, BOOK),
-    "/coaches/": ("Post-paid Promo Campaigns for Coaches", "For coaches with 5,000+ email subscribers: make an extra $20,000 to $200,000 from your list in 10 days with a Post-paid Promo Campaign, and pay nothing unless it makes you money.", COACHES, BOOK_COACH),
+    "/coaches/": ("Post-paid Promo Campaigns for Coaches", "For coaches with 5,000+ email subscribers: turn your audience and email list into consistent revenue with a Post-paid Promo Campaign, and only pay from what it sells.", COACHES, BOOK_COACH),
     "/case-studies/": ("Case Studies", "SaaS, ecommerce and coaching case studies from Retention Rules, with the numbers and the screens behind them.", CASES, None),
     "/case-studies/saas/": ("Passion.io Case Study", "How Passion.io took revenue per lead from $13 to $27 on the same traffic, with $2,442,707 in email revenue.", CASE_SAAS, BOOK),
     "/case-studies/webinar/": ("Webinar Follow Up Case Study", "How webinar follow up emails brought in $1,115,407 at Passion.io.", CASE_WEBINAR, BOOK),
