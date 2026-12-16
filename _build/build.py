@@ -576,9 +576,9 @@ def c_hero():
     return ('<section class="c-hero"><div class="wrap"><div class="c-hero-grid"><div class="c-hero-copy">'
             '<p class="pill">For coaches and experts with 5,000+ email subscribers and a program that already sells</p>'
             '<h1>Make an extra <em>$20,000 to $200,000</em> from your email list in 10 days, and pay nothing unless the promo makes you money.</h1>'
-            '<p class="sub">I plan, write and launch one promo to the subscribers you already have, in your voice, and I only get paid from the sales it brings in.</p>'
+            '<p class="sub">I\'ll install the promo system I\'ve used to generate over $4M for coaches and creators, and your email list becomes a source of sales within 10&nbsp;days.</p>'
             f'{c_btn()}'
-            '<ul class="ticks"><li>No retainer and no setup fee</li><li>Your only job is reading the emails</li><li>$1.25M+ made from promo emails</li></ul>'
+            '<ul class="ticks"><li>If the promo makes no sales, you owe nothing</li><li>One promo with no contract, and you can say no at any time</li><li>Your only job is reading the emails</li><li>$1.25M+ made from promo emails</li></ul>'
             f'</div>{card}</div></div></section>')
 
 
@@ -658,7 +658,7 @@ COACHES = c_hero() + logostrip() + c_sec(
 ) + c_sec(
     c_head("What a quiet list costs", "One promo, <em>on paper.</em>", "Here is simple math for a list your size, as an example and not a promise.")
     + c_equation()
-    + '<p class="eq-note">Change any number and the math still says the same thing, because the money is already sitting on your list.</p>', "dark"
+    + '<p class="eq-note">Change any number and the math tells the same story, because one promo turns a quiet month into a sales stream your business didn\'t have before.</p>', "dark"
 ) + c_sec(
     c_head("Introducing", "The Post-paid <em>Promo Campaign.</em>",
            "I come up with the idea, write the campaign and launch it on your email list and socials, and I work on commission only.")
@@ -673,6 +673,7 @@ COACHES = c_hero() + logostrip() + c_sec(
               ("The research", "Your buyers' own words, pulled from your reviews, comments and client stories, so every email sounds like you."),
               ("The emails and posts", "A warm-up and the main sale, written in your voice and delivered in one Google Doc."),
               ("The launch", "Once you approve the copy, I load it into your email tool and get it live."),
+              ("The daily tweaks", "I check each day's numbers while the promo runs and adjust the next email, so you never have to look at a dashboard."),
               ("A page check", "Before the promo starts, I review your sales page so the clicks land somewhere ready to sell."))
 ) + c_sec(
     c_head("How it runs", "Four steps, and your only job <em>is reading.</em>")
@@ -710,6 +711,7 @@ COACHES = c_hero() + logostrip() + c_sec(
     c_head("Questions", "What coaches <em>ask first.</em>") + faq(
         ("What does it cost?", "There's nothing to pay upfront, because I take a commission on the sales from the promo, and we go over the numbers on the call."),
         ("What if it makes no sales?", "You owe me nothing."),
+        ("Do I have to commit to more than one promo?", "It's one promo with no contract, and if it works for both of us, we can run another, but you're free to say no at any time."),
         ("How are sales tracked?", "Inside the tools you already use, like your payment, store or CRM records, so you see the results yourself."),
         ("Which sales stay mine?", "I only earn on sales from my promo during the promo, so every sale after it ends is yours, and so is every upsell."),
         ("Will this burn out my list?", "No, because each email gives people something, so even those who don't buy are glad they read it."),
