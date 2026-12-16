@@ -566,8 +566,8 @@ def c_head(label, h2, sub=""):
 
 
 def c_hero():
-    card = ('<figure class="hero-lens"><img src="/images/proof/black-friday-lens.jpg" '
-            'alt="Slack message from Passion.io, blurred, with the line Black Fridays: $615,355 magnified" '
+    card = ('<figure class="hero-lens"><img src="/images/proof/black-friday-proof.jpg" '
+            'alt="Slack message from Passion.io with the line Black Fridays: $615,355 boxed in red and shown enlarged" '
             'width="1100" height="802"></figure>')
     return ('<section class="c-hero"><div class="wrap"><div class="c-hero-grid"><div class="c-hero-copy">'
             '<p class="pill">For coaches and experts with a social audience, 5,000+ email subscribers and a program that already sells</p>'
