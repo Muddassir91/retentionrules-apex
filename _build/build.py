@@ -576,7 +576,7 @@ def c_hero():
     return ('<section class="c-hero"><div class="wrap"><div class="c-hero-grid"><div class="c-hero-copy">'
             '<p class="pill">For coaches and experts with a social audience, 5,000+ email subscribers and a program that already sells</p>'
             '<h1>How coaches are turning uncertain businesses into <em>$20K-$200K</em> in 10 days or&nbsp;less</h1>'
-            '<p class="sub">I write and run a promo across your emails and socials, the same way I\'ve done it for coaches and creators, and you only pay from what it sells.</p>'
+            '<p class="sub">Get the same strategies that generated $4M for coaches and creators - no upfront fee, no retainer. Everything done for you.</p>'
             f'{c_btn()}'
             '<ul class="ticks"><li>If the promo makes no sales, you owe nothing</li><li>One promo with no contract, and you can say no at any time</li><li>Your only job is reading the emails</li><li>$1.25M+ made from promo emails</li></ul>'
             f'</div>{card}</div></div></section>')
