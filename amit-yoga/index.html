@@ -51,11 +51,6 @@ section{padding-block:72px}
 .buy{position:relative;background:#fff;border:2px solid var(--or);border-radius:22px;padding:30px 28px 26px;box-shadow:0 20px 50px rgba(185,56,0,.14)}
 .buy .pill{margin-bottom:12px}
 .buy h2{font-size:30px;margin-bottom:6px}
-.buy .what{font-size:18px;color:var(--text);margin-bottom:14px}
-.daily{display:flex;align-items:center;gap:14px;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px}
-.daily svg{width:52px;height:52px;flex:none}
-.daily b{display:block;font-size:22px;color:var(--ordk);line-height:1.2}
-.daily span{font-size:16px;color:var(--text)}
 .amt{display:flex;align-items:baseline;gap:14px;margin:6px 0 14px;flex-wrap:wrap}
 .amt s{font-size:24px;color:var(--text)}
 .amt b{font:800 54px var(--font);color:var(--ordk);line-height:1}
@@ -63,8 +58,15 @@ section{padding-block:72px}
 .buy .btn,.offer .btn{width:100%}
 .safe{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:var(--text);margin-top:12px;text-align:center}
 .safe svg{width:18px;height:18px;flex:none}
-.rating{font-size:16px;color:var(--text);text-align:center;margin-top:6px}
-.rating b{color:#e0901f;letter-spacing:2px}
+.deal{font:800 26px/1.2 var(--font);color:var(--ink);margin:0 120px 18px 0}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111827;margin-bottom:18px;box-shadow:0 10px 24px rgba(17,24,39,.18)}
+.vid-btn{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.vid-btn:focus-visible{outline:3px solid #111827;outline-offset:3px}
+.vid img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:72px;height:72px;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));transition:transform .15s}
+.vid-btn:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.vid-tag{position:absolute;left:10px;bottom:10px;background:rgba(17,24,39,.8);color:#fff;font-size:15px;font-weight:700;border-radius:999px;padding:4px 12px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .stamp{position:absolute;right:-18px;top:-26px;width:128px;height:128px;border-radius:50%;background:#fff;border:4px solid var(--or);color:var(--ordk);display:grid;place-items:center;text-align:center;font:800 15px/1.15 var(--font);transform:rotate(-10deg);box-shadow:0 10px 24px rgba(17,24,39,.16);padding:10px}
 .stamp b{display:block;font-size:36px;line-height:1;color:var(--or)}
 
@@ -156,6 +158,7 @@ section{padding-block:72px}
 .offer ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:10px}
 .offer li{padding-left:34px;position:relative;font-size:19px;line-height:1.45}
 .offer li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.nydeal{font-weight:700;color:var(--ordk);font-size:19px;margin:4px 0 0}
 .guar{display:grid;grid-template-columns:120px minmax(0,1fr);gap:26px;align-items:center;background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:30px}
 .seal{width:120px;height:120px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;text-align:center;font:800 17px/1.15 var(--font);padding:10px}
 
@@ -196,6 +199,7 @@ section{padding-block:56px}
 @media(max-width:520px){
 .poses,.flow{grid-template-columns:minmax(0,1fr)}
 .buy{padding:30px 20px 22px}
+.deal{font-size:22px;margin-right:96px}
 .amt b{font-size:46px}
 }
 </style>
@@ -214,26 +218,25 @@ section{padding-block:56px}
 <p class="pill">A New Year gift for 2027</p>
 <p class="super">Struggling to sleep through the night because of your prostate?</p>
 <h1>Try this gentle yoga at home before your next uncomfortable prostate check</h1>
-<p class="sub">Just <span class="ph-inline">[X] minutes</span> a day of simple yoga moves that relax the muscles around your prostate and bring fresh blood flow to the area, already tried by <span class="ph-inline">[number of] men</span> who wanted calmer nights in their own home.</p>
+<p class="sub"><span class="ph-inline">[X] hours</span> of simple yoga moves, done in just <span class="ph-inline">[X] minutes</span> a day, that relax the muscles around your prostate and bring fresh blood flow to the area, already tried by <span class="ph-inline">[number of] men</span> who wanted calmer nights in their own home.</p>
 <div class="chips">
 <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d9530f"/><path d="M8.5 16.5 16 10l7.5 6.5M11 15v7.5h10V15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>At home, in private</span>
 <span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#d9530f"/><rect x="8" y="17" width="16" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M11 13.5h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Just a mat and a pillow</span>
 </div>
 </div>
 
-<aside class="buy" aria-label="Start Prostate Revival">
+<aside class="buy" aria-label="Start my Prostate Revival">
 <div class="stamp" aria-label="14-day money-back guarantee"><div><b>14</b>day money-back guarantee</div></div>
-<p class="pill">New Year gift for 2027</p>
-<h2>Prostate Revival</h2>
-<p class="what">Simple yoga exercises for men, done at home</p>
-<div class="daily">
-<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="#fff" stroke="#d9530f" stroke-width="4"/><path d="M26 26V13" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/><path d="M26 26l9 5" stroke="#d9530f" stroke-width="3.5" stroke-linecap="round"/><circle cx="26" cy="26" r="3" fill="#111827"/></svg>
-<div><b><span class="ph-inline">[X]</span> minutes a day</b><span>Morning or evening, at your own pace</span></div>
+<p class="deal">Get <span class="ph-inline">$[X] off</span> the total price right now</p>
+<div class="vid" id="vid">
+<button type="button" class="vid-btn" id="vidbtn" aria-label="Play a sample session from Amit">
+<img src="img/day1-thumbnail.jpg" width="960" height="540" alt="Sample session: Amit lying on his back in a gentle prostate yoga stretch">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#d9530f"/><path d="M26 20v24l19-12z" fill="#fff"/></svg></span>
+<span class="vid-tag">Watch a sample session</span>
+</button>
 </div>
-<div class="amt"><s>$297</s><b>$125</b><em>one-time payment</em></div>
-<a class="btn" href="https://courses.yogawithamit.com/prostate-revival-checkout">Start Prostate Revival</a>
-<p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#d9530f"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#d9530f" stroke-width="2.4"/></svg>Secure checkout on Amit's site, with 14 days to change your mind</p>
-<p class="rating"><b>★★★★★</b> 5.0 from 123 reviews at checkout</p>
+<a class="btn" href="https://courses.yogawithamit.com/prostate-revival-checkout">Start my Prostate Revival</a>
+<p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#d9530f"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#d9530f" stroke-width="2.4"/></svg>Secure checkout, and you watch at home in private</p>
 </aside>
 </div></div>
 
@@ -299,7 +302,7 @@ section{padding-block:56px}
 <section class="alt" id="why"><div class="wrap">
 <div class="center narrow mx">
 <h2>Why gentle yoga can help your prostate</h2>
-<p class="sub">Your prostate sits in a tight spot, so the muscles and blood flow around it make a difference to how you feel.</p>
+<p class="sub">Yoga has been practised for centuries, and these simple moves work on the area around your prostate in three ways.</p>
 </div>
 <div class="mech">
 <figure class="diagram">
@@ -425,6 +428,7 @@ section{padding-block:56px}
 <div class="offer">
 <span class="pill">New Year gift for 2027</span>
 <h3>Prostate Revival: simple yoga exercises for men</h3>
+<p class="nydeal">New Year price: <span class="ph-inline">$[X] off</span> the total price</p>
 <div class="amt"><s>$297</s><b>$125</b><em>one-time payment</em></div>
 <ul>
 <li>10+ gentle yoga exercises for prostate comfort</li>
@@ -489,5 +493,18 @@ section{padding-block:56px}
 </div>
 <div class="fbase"><span>© 2027 Yoga with Amit</span><span>Concept design by Retention Rules</span></div>
 </div></footer>
+<script>
+{
+const btn=document.getElementById('vidbtn'),box=document.getElementById('vid');
+btn.addEventListener('click',()=>{
+const f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/g79QP01rfv4?autoplay=1&rel=0';
+f.title='Sample session from Amit';
+f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+f.allowFullscreen=true;
+box.replaceChildren(f);
+});
+}
+</script>
 </body>
 </html>
