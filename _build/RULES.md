@@ -49,3 +49,7 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 - The header shows only the logo and the call button on this page, so cold visitors have no exits. Phones get a fixed call button at the bottom.
 - Every button books a call on the coach calendar. No video slot until the VSL exists.
 - Styles live in css/coaches.css, scoped to body.page-coaches, so no other page changes.
+
+## Client concept pages (added December 18, 2026)
+- /amit-yoga/ is a standalone concept sales page for a COE lead (Yoga with Amit, Prostate Revival). It is plain HTML in amit-yoga/index.html, not built by build.py, and uses his site's colours and system font, not the Retention Rules design system.
+- It is noindex and stays out of the nav and sitemap. Placeholders are dashed yellow boxes or [square brackets].
