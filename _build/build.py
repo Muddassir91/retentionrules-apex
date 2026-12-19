@@ -637,7 +637,7 @@ def c_close():
             '<p>Your list stays quiet, and the money it could make this month stays on the table.</p></div>'
             '<div class="ch go"><span class="label">Choice two</span><h3>Run a promo with no risk</h3>'
             f'<p>I write it, launch it and get paid only from the sales, and if nothing sells, you owe nothing.</p>{c_btn()}</div></div>'
-            '<p class="fine nocheck">The range is a goal and depends on your list, your offer and your audience. It is not a guarantee. '
+            '<p class="fine nocheck">The $20,000 figure is a goal and depends on your list, your offer and your audience. It is not a guarantee. '
             'The Black Friday numbers above came in over 30 days.</p></div></section>'
             f'<div class="mobile-cta">{c_btn("Book a free call")}</div>')
 
