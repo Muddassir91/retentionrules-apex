@@ -53,3 +53,12 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 ## Client concept pages (added December 18, 2026)
 - /amit-yoga/ is a standalone concept sales page for a COE lead (Yoga with Amit, Prostate Revival). It is plain HTML in amit-yoga/index.html, not built by build.py, and uses his site's colours and system font, not the Retention Rules design system.
 - It is noindex and stays out of the nav and sitemap. Placeholders are dashed yellow boxes or [square brackets].
+
+## New 100K page (added December 20, 2026)
+- /new100/ is the cold-traffic page for the new offer and funnel service for coaches and creators with a $3,000+ program. It is plain HTML in new100/index.html with styles in css/new100.css, not built by build.py.
+- One action per page: it only pushes the call. Deal terms (the share, the deposit, ad spend, partner access) live in the onboarding doc "Retention Rules - Create Customers - Onboarding Call (template)", never on the page. The product is never named above the fold, only the mechanism.
+- The fit quiz sits on the same page at /new100/#qualify and opens his call calendar when the answers fit.
+- It is noindex and stays out of the nav and sitemap.
+
+## Coaches headline (changed December 20, 2026)
+- On his word, the coaches hero now reads "Add $20,000 in new sales in your business in 10 days. Zero upfront cost, no retainers." The subheader keeps his wording minus "no upfront fee, no retainer", which the headline now says.
