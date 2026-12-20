@@ -574,7 +574,7 @@ def c_hero():
             '<h1>Add <em>$20,000 in new sales</em> in your business in 10&nbsp;days. Zero upfront cost, no&nbsp;retainers.</h1>'
             '<p class="sub">Get the same strategies that generated $4M for coaches and creators. Everything done for you.</p>'
             f'{c_btn()}'
-            '<ul class="ticks"><li>If the promo makes no sales, you owe nothing</li><li>One promo with no contract, and you can say no at any time</li><li>Your only job is reading the emails</li><li>$1.25M+ made from promo emails</li></ul>'
+            '<ul class="ticks"><li>If the promo makes no sales, you owe nothing</li><li>One promo at a time, and you choose after each one whether to run another</li><li>Your only job is reading the emails</li><li>$1.25M+ made from promo emails</li></ul>'
             f'</div>{card}</div></div></section>')
 
 
@@ -707,7 +707,7 @@ COACHES = c_hero() + logostrip() + c_sec(
     c_head("Questions", "What coaches <em>ask first.</em>") + faq(
         ("What does it cost?", "There's nothing to pay upfront, because I take a commission on the sales from the promo, and we go over the numbers on the call."),
         ("What if it makes no sales?", "You owe me nothing."),
-        ("Do I have to commit to more than one promo?", "It's one promo with no contract, and if it works for both of us, we can run another, but you're free to say no at any time."),
+        ("Do I have to commit to more than one promo?", "It's one promo under a short written agreement, and if it works for both of us, we can run another, but you're free to say no at any time."),
         ("How are sales tracked?", "Inside the tools you already use, like your payment, store or CRM records, so you see the results yourself."),
         ("Which sales stay mine?", "I only earn on sales from my promo during the promo, so every sale after it ends is yours, and so is every upsell."),
         ("Will this burn out my list?", "No, because each email gives people something, so even those who don't buy are glad they read it."),

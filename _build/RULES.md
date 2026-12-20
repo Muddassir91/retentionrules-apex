@@ -62,3 +62,6 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 
 ## Coaches headline (changed December 20, 2026)
 - On his word, the coaches hero now reads "Add $20,000 in new sales in your business in 10 days. Zero upfront cost, no retainers." The subheader keeps his wording minus "no upfront fee, no retainer", which the headline now says.
+
+## Contracts (his rule, Dec 20, 2026)
+- Never write "no contract" or anything like it on any page, email or script. There is always a contract. Saying "no retainer", "no lock-in after the project" or "one promo at a time" is fine.
