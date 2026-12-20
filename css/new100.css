@@ -97,3 +97,39 @@ footer .fbrand img{width:26px;height:26px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .note{margin:12px 0 0;color:var(--muted);font-size:14px}
 h1 u{text-decoration:underline;text-decoration-color:var(--bright);text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
+/* v2: stacked proof, longer page */
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 44px}
+.lg{display:inline-flex;align-items:center;gap:9px;color:#27322f}
+.lg img{height:34px;width:auto;max-width:170px;filter:grayscale(1) brightness(0);opacity:.74}
+.lg.pass{font-family:var(--display);font-size:23px;font-weight:600;letter-spacing:-.02em}
+.lg.pass img{height:28px;border-radius:7px;filter:grayscale(1);opacity:1}
+.lg.word{font-family:var(--serif);font-size:28px;font-style:italic}
+.lg.multi img{filter:grayscale(1);mix-blend-mode:multiply;opacity:.9}
+.logostrip{padding:38px 0;border-bottom:1px solid var(--soft-line);text-align:center}
+.logostrip .label{margin-bottom:20px}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.stack .shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.stack .shot figcaption{padding:12px 18px 16px;font-size:15px;color:var(--muted)}
+.stack .shot figcaption b{display:block;font:500 24px var(--display);color:var(--ink);letter-spacing:-.01em}
+.stack>.stat{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.xlist{list-style:none;max-width:860px;margin:0 auto;display:grid;gap:18px;padding:30px 30px}
+.xlist li{position:relative;padding-left:36px;color:var(--muted);font-size:17px}
+.xlist li::before{content:"\2715";position:absolute;left:0;top:0;color:var(--red);font-weight:700}
+.xlist li b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+.close{max-width:760px;margin:28px auto 0;text-align:center;color:var(--ink);font-size:19px}
+.math{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
+.math .card{flex:1 1 220px;max-width:300px;text-align:center;padding:24px 20px}
+.math b{display:block;font:500 clamp(30px,3.6vw,42px) var(--display);color:var(--teal);letter-spacing:-.02em}
+.math span{color:var(--muted);font-size:15px}
+.math i{font-style:normal;font-size:30px;color:var(--bright)}
+.myths .myth{color:var(--ink);font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.25;margin-bottom:10px}
+.reviews .review{margin:0;display:grid;gap:14px}
+.review blockquote{margin:0;color:var(--ink);font-size:17px;line-height:1.55}
+.review figcaption b{display:block;color:var(--ink);font-size:15px}
+.review figcaption span{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.review img{border:1px solid var(--line);border-radius:12px}
+.founder{display:grid;grid-template-columns:150px 1fr;gap:32px;align-items:start;max-width:900px;margin:0 auto;padding:36px}
+.founder>img{width:150px;height:150px;border-radius:50%;object-fit:cover}
+.founder p{color:var(--ink)}
+.founder .sig b{display:block}.founder .sig span{color:var(--muted);font-size:15px}
+@media(max-width:700px){.stack{grid-template-columns:1fr}.founder{grid-template-columns:1fr;text-align:center}.founder>img{margin:0 auto}.math i{width:100%;text-align:center}}
