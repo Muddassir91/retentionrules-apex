@@ -200,6 +200,41 @@ def quotes(*keys):
     return f'<div class="{cls}">{out}</div>'
 
 
+# Coaches page only: every testimonial, stacked in two columns going down,
+# with each screenshot shown in full inside its card (his rule, Dec 22 2026).
+# Quotes are copied word for word from each screenshot. Kristine Knights and
+# Talha Javed have no screenshot, so their cards show the quote as text,
+# word for word from his Upwork profile (Upwork Master Doc, section 5.1).
+COACH_REVIEWS = [
+    ("Muddassir has been a key player in crafting some of passion.io's most impactful marketing campaigns. Whether it was the high-stakes urgency of our Black Friday email launch or the carefully timed sequences for our AI Coach waitlist, he consistently produced copy that impressed our marketing team. Our Head of Acquisition even referred to his work as outstanding.",
+     "Matthias Bellmann", "Founder, Passion.io. LinkedIn recommendation", "linkedin-matthias-passion-io.png"),
+    ("Awesome experience with Muddassir. Perfect to consult when you\u2019re short on time and need quality ideas for email marketing strategy. He went beyond the brief, made strategic suggestions, and showed us how his style (Stealth Writing) is the way forward. Email revenue grew from $10k/mo to $70k/mo. Highly recommended.",
+     "Kristine Knights", "7-figure fitness coach", None),
+    ("I had the pleasure of working with Muddassir, and I must say that his email writing skills are exceptional. When Muddassir wrote my cold email campaign, I was blown away by the quality of his work. His ability to craft engaging and persuasive emails is truly remarkable. Thanks to Muddassir's expertise, my response rate was an impressive 80%, and people appreciated my outreach emails. It's not always easy to make a positive impression with cold emails, but with Muddassir's help, I was able to achieve outstanding results.",
+     "Ayman S.", "Content Writer. Verified Upwork review", "upwork-ayman.png"),
+    ("HIRE HIM! Muddassir is one of the most intelligent and strategic humans I've ever worked with. He goes above and beyond to see his clients succeed. He wrote incredible copy...",
+     "Upwork client", "Email Marketing Expert + Funnel Expert (ConvertKit)", "upwork-convertkit.png"),
+    ("Muddassir is the best writer and person I\u2019ve worked with. His experience in email copywriting and email funnels speaks for itself. He researched my competitors and found gaps we still use today.",
+     "Talha Javed", "$200k Ecom Store Owner", None),
+    ("Muddassir is absolutely fantastic! He is a hidden gem. So much thought went into this project, it was very refreshing to work with someone who thought like a marketer, about the customers needs, wants, pains and fears and incorporated all of that into the copy. I will be 100% using him again!",
+     "Upwork client", "Facebook ads project", "upwork-fb-ads-brainhive.png"),
+    ("Muddassir is an experienced marketer who shared valuable strategic insights for my business. I recommend working with him!",
+     "Upwork client", "SaaS Email Strategy", "upwork-saas-email-strategy.png"),
+    ("great experience working with Muddassir - look forward to more in future!",
+     "Upwork client", "SaaS email copywriter", "upwork-saas-email-copywriter.png"),
+]
+
+
+def coach_reviews():
+    out = ""
+    for text, name, src, img in COACH_REVIEWS:
+        pic = (f'<img src="/images/proof/{img}" alt="Screenshot of the review from {name}." loading="lazy">'
+               if img else "")
+        out += (f'<figure class="c-review"><blockquote>&ldquo;{text}&rdquo;</blockquote>'
+                f'<figcaption><b>{name}</b><span>{src}</span></figcaption>{pic}</figure>')
+    return f'<div class="c-reviews">{out}</div>'
+
+
 def close(h2, text, button, fine=""):
     f = f'<p class="fine nocheck">{fine}</p>' if fine else ""
     return f'<section class="close"><div class="wrap"><h2>{h2}</h2><p>{text}</p>{button}{f}</div></section>'
@@ -684,14 +719,14 @@ COACHES = c_hero() + logostrip() + c_sec(
     + '<div class="split mt">' + bars("Black Friday email revenue", [("2023", 168311, "$168,311"), ("2024", 256094, "$256,094"), ("2025", 190950, "$190,950")], "From the Slack message beside this chart.")
     + shot("olly-full.jpg", OLLY_ALT) + '</div>' + action('<a href="/case-studies/coaches/">See the emails in the case study</a>')
 ) + c_sec(
+    c_head("What clients say", "From the people <em>who saw it work.</em>") + coach_reviews()
+) + c_sec(
     c_head("Myths busted", "Five reasons coaches <em>skip promos.</em>", "None of them hold up once you look closer.")
     + c_myths(("Promos burn out my list.", "Each email gives people something useful, so even those who don't buy are glad they read it."),
               ("I need a new product first.", "Your birthday, a new bonus or the end of the year is reason enough, and the program stays the same."),
               ("Black Friday is for stores.", "Three Black Fridays sent to a list of coaches made $615,355."),
               ("Good marketing needs a retainer.", "Here you pay nothing upfront, and if the promo sells nothing, you owe nothing."),
               ("It won't sound like me.", "I study your emails, videos and client stories first, and you approve every line before it goes out.")), "mint"
-) + c_sec(
-    c_head("What clients say", "From the people <em>who saw it work.</em>") + quotes("matt", "kit")
 ) + c_sec(c_promise() + '<div class="cta-row">' + c_btn() + "</div>", "mint") + c_sec(
     founder("I'm a doctor turned full-time direct response marketer.",
             "At Passion.io, I wrote the Black Friday emails that went to a list of coaches.",
