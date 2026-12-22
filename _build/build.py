@@ -202,6 +202,7 @@ def quotes(*keys):
 
 # Coaches page only: every testimonial, stacked in two columns going down,
 # with each screenshot shown in full inside its card (his rule, Dec 22 2026).
+# Upwork screenshots are cropped above the fee row: no prices on pages.
 # Quotes are copied word for word from each screenshot. Kristine Knights and
 # Talha Javed have no screenshot, so their cards show the quote as text,
 # word for word from his Upwork profile (Upwork Master Doc, section 5.1).
@@ -212,16 +213,16 @@ COACH_REVIEWS = [
      "Kristine Knights", "7-figure fitness coach", None),
     ("I had the pleasure of working with Muddassir, and I must say that his email writing skills are exceptional. When Muddassir wrote my cold email campaign, I was blown away by the quality of his work. His ability to craft engaging and persuasive emails is truly remarkable. Thanks to Muddassir's expertise, my response rate was an impressive 80%, and people appreciated my outreach emails. It's not always easy to make a positive impression with cold emails, but with Muddassir's help, I was able to achieve outstanding results.",
      "Ayman S.", "Content Writer. Verified Upwork review", "upwork-ayman.png"),
-    ("HIRE HIM! Muddassir is one of the most intelligent and strategic humans I've ever worked with. He goes above and beyond to see his clients succeed. He wrote incredible copy...",
-     "Upwork client", "Email Marketing Expert + Funnel Expert (ConvertKit)", "upwork-convertkit.png"),
+    ("HIRE HIM! Muddassir is one of the most intelligent and strategic humans I've ever worked with. He goes above and beyond to see his clients succeed. He wrote incredible copy for my sales pages and is developing further strategies for me now. You won't be disappointed.",
+     "Upwork client", "Email Marketing Expert + Funnel Expert (ConvertKit)", "upwork-convertkit-full.jpg"),
     ("Muddassir is the best writer and person I\u2019ve worked with. His experience in email copywriting and email funnels speaks for itself. He researched my competitors and found gaps we still use today.",
      "Talha Javed", "$200k Ecom Store Owner", None),
     ("Muddassir is absolutely fantastic! He is a hidden gem. So much thought went into this project, it was very refreshing to work with someone who thought like a marketer, about the customers needs, wants, pains and fears and incorporated all of that into the copy. I will be 100% using him again!",
      "Upwork client", "Facebook ads project", "upwork-fb-ads-brainhive.png"),
     ("Muddassir is an experienced marketer who shared valuable strategic insights for my business. I recommend working with him!",
-     "Upwork client", "SaaS Email Strategy", "upwork-saas-email-strategy.png"),
+     "Upwork client", "SaaS Email Strategy", "upwork-saas-email-strategy-nofee.png"),
     ("great experience working with Muddassir - look forward to more in future!",
-     "Upwork client", "SaaS email copywriter", "upwork-saas-email-copywriter.png"),
+     "Upwork client", "SaaS email copywriter", "upwork-saas-email-copywriter-nofee.png"),
 ]
 
 
