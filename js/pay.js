@@ -73,7 +73,7 @@
         text.append(p);
       }
     });
-    if (v.billing_type === "renewal" && v.formatted_price) rows.append(row("Billing", v.formatted_price));
+    if ((v.billing_type || v.plan_type) === "renewal" && v.formatted_price) rows.append(row("Billing", v.formatted_price));
     $("[data-amount]").textContent = total;
     $("[data-total]").textContent = total;
     $("[data-tax-note]").hidden = !(v.collect_tax && v.tax_type === "exclusive");
@@ -181,7 +181,9 @@
     if (!r.ok) throw new Error(r.status);
     return r.json();
   }).then(function (v) {
-    if (!v || !v.account || v.account.id !== ACCOUNT) {
+    // Whop's older API version says "company", newer ones say "account".
+    var seller = v && (v.account || v.company);
+    if (!seller || seller.id !== ACCOUNT) {
       message("This invoice could not be found.",
         "Reply to the message this link came in, and ask Muddassir for a new one.");
       return;
