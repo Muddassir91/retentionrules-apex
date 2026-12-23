@@ -1,7 +1,8 @@
 /* Client checkout page (/pay/). Two columns like a standard hosted checkout:
    invoice on the left, payment form on the right, one column on phones.
    Teal is --bright from css/site.css, never the darker #0f766e, which he reads as green.
-   The glow is the homepage hero glow and the button gradient is .cta in css/workshop.css.
+   The glow is the homepage hero glow and the button uses the .cta colours from css/workshop.css,
+   stretched to 130% so the dark end stays out of sight.
    Body text is pure black, headers are teal.
    Spacing uses one scale: 8, 16, 24, 32, 48, 64. */
 @font-face {
@@ -22,7 +23,7 @@
   --text: #000000;
   --teal: #17b8a6;
   --glow: radial-gradient(closest-side, rgba(23, 184, 166, 0.26), rgba(23, 184, 166, 0));
-  --button: linear-gradient(180deg, #1fc9b6 0%, #17b8a6 18%, #0f766e 100%);
+  --button: linear-gradient(180deg, #1fc9b6 0%, #17b8a6 18%, #0f766e 130%);
   --panel: #f3fbfa;
   --line: #cdeeea;
   --display: "Inter Display", Inter, ui-sans-serif, system-ui, sans-serif;
