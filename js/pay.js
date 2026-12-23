@@ -102,6 +102,8 @@
 
   /* Whop's form runs in its own frame, so it is styled through these names.
      Whop's own summary is hidden except the live total, which includes any tax.
+     Whop drops CSS gradients here, so inset shadows draw the button gradient
+     and cover the account background colour in the total box.
      Whop does not let us restyle three things: the "Billing details" label,
      the hint text inside empty fields and Whop's own legal lines. */
   var LABEL = { color: "#000000", fontSize: "17px", fontWeight: "600", lineHeight: "1.5" };
@@ -115,10 +117,10 @@
       "whop-CheckoutItem": HIDE,
       "whop-CheckoutItemHeadline": HIDE,
       "whop-CheckoutItemDescription": HIDE,
-      "whop-CheckoutDetails": { backgroundImage: "linear-gradient(#f3fbfa, #f3fbfa)", marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", marginBottom: "16px", border: "1px solid #cdeeea", borderRadius: "12px" },
+      "whop-CheckoutDetails": { boxShadow: "inset 0 0 0 400px #f3fbfa", marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", marginBottom: "16px", border: "1px solid #cdeeea", borderRadius: "12px" },
       "whop-CheckoutTotal": { color: "#000000", fontSize: "32px", fontWeight: "700" },
       "whop-CheckoutPriceContext": SMALL,
-      "whop-CheckoutPayButton": { backgroundColor: "#17b8a6", backgroundImage: "linear-gradient(180deg, #1fc9b6 0%, #17b8a6 18%, #0f766e 130%)", color: "#ffffff", fontSize: "22px", fontWeight: "700", minHeight: "60px", borderRadius: "10px", textShadow: "0 1px 2px rgba(0, 60, 54, 0.45)" },
+      "whop-CheckoutPayButton": { backgroundColor: "#17b8a6", boxShadow: "inset 0 -36px 32px -12px rgba(15, 118, 110, 0.75), inset 0 8px 8px -6px #1fc9b6", color: "#ffffff", fontSize: "22px", fontWeight: "700", minHeight: "60px", borderRadius: "10px", textShadow: "0 1px 2px rgba(0, 60, 54, 0.45)" },
       "whop-EmailLabel": LABEL,
       "whop-EmailInput": INPUT,
       "whop-CardLabel": LABEL,
