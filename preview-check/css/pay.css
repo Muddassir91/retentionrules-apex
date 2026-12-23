@@ -62,7 +62,7 @@ a { color: var(--text); }
 
 /* Invoice */
 .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; font-family: var(--display); font-size: 22px; font-weight: 500; line-height: 1.2; }
-.brand img { display: block; border-radius: 8px; }
+.brand img { display: block; mix-blend-mode: multiply; } /* the mark has a white background */
 .summary h1 { margin-bottom: 16px; }
 .amount { margin-bottom: 32px; font-family: var(--display); font-size: 56px; font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .summary h2 { margin-bottom: 16px; }
