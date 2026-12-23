@@ -65,7 +65,7 @@ a { color: var(--teal); }
 .secure { display: flex; gap: 16px; margin-bottom: 32px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 .secure svg { flex: none; margin-top: 3px; color: var(--teal); }
 .secure h2 { margin-bottom: 8px; }
-.form { min-height: 320px; }
+.form { min-height: 320px; margin: 0 -20px; } /* Whop's frame has its own 20px side padding */
 .fine { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
 .fine h2 { margin-bottom: 8px; }
 
@@ -82,7 +82,7 @@ a { color: var(--teal); }
 a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 
 /* Sample form, only shown on /pay/?sample=1 */
-.mock { display: grid; gap: 24px; }
+.mock { display: grid; gap: 24px; margin: 0 20px; }
 .mock-tag { padding: 16px; border: 2px dashed var(--teal); border-radius: 10px; font-weight: 600; }
 .mock-field { display: grid; gap: 8px; }
 .mock-field b { font-weight: 600; }

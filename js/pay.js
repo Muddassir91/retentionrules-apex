@@ -95,22 +95,38 @@
     $("[data-mock-pay]").textContent = "Pay " + total;
   }
 
-  /* Whop's form runs in its own frame, so it is styled through these class names. */
-  var LABEL = { color: "#000000", fontSize: "16px", fontWeight: "600", lineHeight: "1.5" };
+  /* Whop's form runs in its own frame, so it is styled through these names.
+     Whop's own summary is hidden except the live total, which includes any tax. */
+  var LABEL = { color: "#000000", fontSize: "17px", fontWeight: "600", lineHeight: "1.5" };
   var INPUT = { color: "#000000", fontSize: "17px", minHeight: "56px", borderRadius: "10px", borderColor: "#7f9a94" };
-  var SMALL = { color: "#000000", fontSize: "15px", lineHeight: "1.6" };
+  var SMALL = { color: "#000000", fontSize: "16px", lineHeight: "1.6" };
+  var HIDE = { display: "none" };
   var LOOK = {
     theme: { appearance: "light", accentColor: "teal", grayColor: "gray" },
+    variables: {
+      "--gray-11": "#000000", "--gray-a11": "#000000", "--gray-12": "#000000", "--gray-a12": "#000000",
+      "--gray-10": "#3d3d3d", "--gray-a10": "#3d3d3d",
+      "--accent-9": "#0f766e", "--accent-10": "#0b4f49"
+    },
     classes: {
-      "whop-CheckoutDetails": { display: "none" },
+      "whop-CheckoutSummaryHead": HIDE,
+      "whop-CheckoutItem": HIDE,
+      "whop-CheckoutItemHeadline": HIDE,
+      "whop-CheckoutItemDescription": HIDE,
+      "whop-CheckoutPrice": { alignItems: "flex-start", textAlign: "left" },
+      "whop-CheckoutTotal": { color: "#000000", fontSize: "32px", fontWeight: "600" },
+      "whop-CheckoutPriceContext": SMALL,
       "whop-CheckoutPayButton": { backgroundColor: "#0f766e", color: "#ffffff", fontSize: "20px", fontWeight: "600", minHeight: "60px", borderRadius: "10px" },
       "whop-EmailLabel": LABEL,
       "whop-EmailInput": INPUT,
       "whop-CardLabel": LABEL,
-      "whop-CardFieldInput": INPUT,
+      "whop-CardFieldInput": { borderColor: "#7f9a94" },
+      "whop-PaymentBillingBlock": { color: "#000000" },
+      "whop-AddressGroup": { borderColor: "#7f9a94" },
       "whop-AddressFieldLabel": LABEL,
-      "whop-AddressFieldInput": INPUT,
-      "whop-AddressFieldSelect": INPUT,
+      "whop-AddressFieldInput": { color: "#000000", fontSize: "17px" },
+      "whop-AddressFieldSelect": { color: "#000000", fontSize: "17px" },
+      "whop-AddressManualEntry": { color: "#0f766e", fontSize: "16px" },
       "whop-PaymentFieldLabel": LABEL,
       "whop-PaymentFieldInput": INPUT,
       "whop-PaymentMethodLabel": LABEL,
