@@ -115,7 +115,7 @@
       "whop-CheckoutItem": HIDE,
       "whop-CheckoutItemHeadline": HIDE,
       "whop-CheckoutItemDescription": HIDE,
-      "whop-CheckoutDetails": { backgroundColor: "#f3fbfa", marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", marginBottom: "16px", border: "1px solid #cdeeea", borderRadius: "12px" },
+      "whop-CheckoutDetails": { backgroundImage: "linear-gradient(#f3fbfa, #f3fbfa)", marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", marginBottom: "16px", border: "1px solid #cdeeea", borderRadius: "12px" },
       "whop-CheckoutTotal": { color: "#000000", fontSize: "32px", fontWeight: "700" },
       "whop-CheckoutPriceContext": SMALL,
       "whop-CheckoutPayButton": { backgroundColor: "#17b8a6", backgroundImage: "linear-gradient(180deg, #1fc9b6 0%, #17b8a6 18%, #0f766e 130%)", color: "#ffffff", fontSize: "22px", fontWeight: "700", minHeight: "60px", borderRadius: "10px", textShadow: "0 1px 2px rgba(0, 60, 54, 0.45)" },
