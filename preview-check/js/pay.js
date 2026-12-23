@@ -102,6 +102,8 @@
 
   /* Whop's form runs in its own frame, so it is styled through these names.
      Whop's own summary is hidden except the live total, which includes any tax.
+     Whop drops CSS gradients here, so inset shadows draw the button gradient
+     and cover the account background colour in the total box.
      Whop does not let us restyle three things: the "Billing details" label,
      the hint text inside empty fields and Whop's own legal lines. */
   var LABEL = { color: "#000000", fontSize: "17px", fontWeight: "600", lineHeight: "1.5" };
