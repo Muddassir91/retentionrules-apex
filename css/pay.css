@@ -1,8 +1,9 @@
 /* Client checkout page (/pay/). Two columns like a standard hosted checkout:
    invoice on the left, payment form on the right, one column on phones.
    Teal is --bright from css/site.css, never the darker #0f766e, which he reads as green.
-   The glow is the homepage hero glow and the button uses the .cta colours from css/workshop.css,
-   drawn with inset shadows because Whop's form (js/pay.js) drops CSS gradients.
+   The glow is the homepage hero glow and the button is that teal with two outer
+   shadows (a solid edge, then a soft one) in the logo's deep teal #055e63, so it looks raised.
+   Its face is shaded with inset shadows because Whop's form (js/pay.js) drops CSS gradients.
    Body text is pure black, headers are teal.
    Spacing uses one scale: 8, 16, 24, 32, 48, 64. */
 @font-face {
@@ -23,7 +24,7 @@
   --text: #000000;
   --teal: #17b8a6;
   --glow: radial-gradient(closest-side, rgba(23, 184, 166, 0.26), rgba(23, 184, 166, 0));
-  --button-shade: inset 0 -36px 32px -12px rgba(15, 118, 110, 0.75), inset 0 8px 8px -6px #1fc9b6;
+  --button-shade: 0 5px 0 #055e63, 0 14px 22px rgba(5, 94, 99, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -34px 30px -14px rgba(5, 94, 99, 0.45);
   --panel: #f3fbfa;
   --line: #cdeeea;
   --display: "Inter Display", Inter, ui-sans-serif, system-ui, sans-serif;
@@ -87,8 +88,9 @@ a { color: var(--text); }
 .proof figcaption b { display: block; }
 .help { margin: 48px 0; }
 .help h2 { margin-bottom: 8px; }
-.btn { display: inline-flex; align-items: center; min-height: 56px; margin-top: 24px; padding: 0 24px; border-radius: 10px; background: var(--teal); color: #fff; font: 700 20px/1.2 var(--display); text-decoration: none; text-shadow: 0 1px 2px rgba(0, 60, 54, 0.45); box-shadow: var(--button-shade); }
+.btn { display: inline-flex; align-items: center; min-height: 56px; margin: 24px 0 16px; padding: 0 24px; border-radius: 10px; background: var(--teal); color: #fff; font: 700 20px/1.2 var(--display); text-decoration: none; text-shadow: 0 1px 2px rgba(5, 94, 99, 0.7); box-shadow: var(--button-shade); }
 .btn:hover { filter: brightness(1.05); }
+.btn:active { transform: translateY(3px); }
 a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 
 /* Drawing of Whop's form, only shown on /pay/?sample=1 */
@@ -112,7 +114,7 @@ a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 .mock-way.on::before { border: 6px solid #000; }
 .mock-agree { display: flex; align-items: center; gap: 8px; margin-bottom: -16px; font-size: 16px; }
 .mock-agree::before { content: ""; flex: none; width: 16px; height: 16px; border: 1px solid #8a8a8a; border-radius: 4px; }
-.mock-pay { padding: 14px; border-radius: 10px; background: var(--teal); color: #fff; font-size: 22px; font-weight: 700; text-align: center; text-shadow: 0 1px 2px rgba(0, 60, 54, 0.45); box-shadow: var(--button-shade); }
+.mock-pay { margin-bottom: 16px; padding: 14px; border-radius: 10px; background: var(--teal); color: #fff; font-size: 22px; font-weight: 700; text-align: center; text-shadow: 0 1px 2px rgba(5, 94, 99, 0.7); box-shadow: var(--button-shade); }
 .mock-legal { margin-top: -16px; color: #646464; font-size: 14px; text-align: center; }
 
 /* Message view: no form to show */

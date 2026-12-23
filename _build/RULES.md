@@ -72,6 +72,6 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 - Lines in the Whop description written as "Name = value" show as table rows. Every other line shows as a sentence.
 - Only links from his own Whop business open here. No key or secret belongs in these files.
 - Body text is pure black, headers and the pay button are teal. His words, December 23, 2026.
-- No green. On this page teal means #17b8a6 with the homepage glow and a gradient button, never flat #0f766e, which he reads as green. His words, December 23, 2026: "there is no green in my brand colours".
+- No green. On this page teal means #17b8a6 with the homepage glow and a raised button with two outer shadows in the logo teal #055e63, never flat #0f766e, which he reads as green. His words, December 23, 2026: "there is no green in my brand colours".
 - /pay/?sample=1 shows a sample invoice with a drawing of Whop's form. Never put client names or invoice amounts in this repo.
 - It is noindex and stays out of the nav and sitemap.
