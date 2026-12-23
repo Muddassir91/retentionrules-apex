@@ -103,18 +103,23 @@
   var HIDE = { display: "none" };
   var LOOK = {
     theme: { appearance: "light", accentColor: "teal", grayColor: "gray" },
-    variables: {
-      "--gray-11": "#000000", "--gray-a11": "#000000", "--gray-12": "#000000", "--gray-a12": "#000000",
-      "--gray-10": "#3d3d3d", "--gray-a10": "#3d3d3d",
-      "--accent-9": "#0f766e", "--accent-10": "#0b4f49"
-    },
+    variables: (function () {
+      var v = {};
+      ["slate", "gray", "mauve", "sage", "olive", "sand"].forEach(function (g) {
+        ["9", "10", "11", "12", "a9", "a10", "a11", "a12"].forEach(function (n) { v["--" + g + "-" + n] = "#000000"; });
+      });
+      ["--color-text", "--color-text-secondary", "--color-text-tertiary", "--text-secondary", "--text-tertiary", "--text-muted",
+       "--muted-foreground", "--color-muted-foreground", "--whop-text-secondary", "--color-gray-11", "--color-gray-10", "--color-gray-a11", "--color-gray-a10", "--color-gray-a9", "--color-gray-9"].forEach(function (n) { v[n] = "#000000"; });
+      return v;
+    })(),
     classes: {
       "whop-CheckoutSummaryHead": HIDE,
       "whop-CheckoutItem": HIDE,
       "whop-CheckoutItemHeadline": HIDE,
       "whop-CheckoutItemDescription": HIDE,
-      "whop-CheckoutPrice": { alignItems: "flex-start", textAlign: "left" },
-      "whop-CheckoutTotal": { color: "#000000", fontSize: "32px", fontWeight: "600" },
+      "whop-CheckoutDetails": { backgroundColor: "#ffffff", paddingTop: "0px", paddingBottom: "24px" },
+      "whop-CheckoutPrice": { display: "flex", flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center", width: "100%" },
+      "whop-CheckoutTotal": { color: "#000000", fontSize: "24px", fontWeight: "700" },
       "whop-CheckoutPriceContext": SMALL,
       "whop-CheckoutPayButton": { backgroundColor: "#0f766e", color: "#ffffff", fontSize: "20px", fontWeight: "600", minHeight: "60px", borderRadius: "10px" },
       "whop-EmailLabel": LABEL,
