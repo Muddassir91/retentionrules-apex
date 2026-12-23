@@ -65,3 +65,12 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 
 ## Contracts (his rule, Dec 20, 2026)
 - Never write "no contract" or anything like it on any page, email or script. There is always a contract. Saying "no retainer", "no lock-in after the project" or "one promo at a time" is fine.
+
+## Client checkout page (added December 23, 2026, draft until he approves it)
+- /pay/ is the checkout page for client invoices. It is plain HTML in pay/index.html with styles in css/pay.css and behaviour in js/pay.js, not built by build.py.
+- Link format: https://retentionrules.com/pay/?plan=plan_XXXX, where plan_XXXX is the last part of any Whop payment link. The amount and description come from Whop, so nothing on the page is edited per invoice.
+- Lines in the Whop description written as "Name = value" show as table rows. Every other line shows as a sentence.
+- Only links from his own Whop business open here. No key or secret belongs in these files.
+- Body text is pure black, headers and the pay button are teal. His words, December 23, 2026.
+- /pay/?sample=1 shows a sample invoice with a drawing of Whop's form. Never put client names or invoice amounts in this repo.
+- It is noindex and stays out of the nav and sitemap.
