@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pay your invoice | Retention Rules</title>
+<meta name="description" content="Secure checkout for Retention Rules clients.">
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="preconnect" href="https://api.whop.com" crossorigin>
+<link rel="preconnect" href="https://cdn.whop.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/pay.css">
+</head>
+<body>
+<p class="sample-bar" data-sample-bar hidden>This is a sample invoice with a drawing of Whop's form, so nothing here can be paid.</p>
+
+<main class="page">
+
+<section class="summary" aria-label="Your invoice">
+  <div class="col">
+    <p class="brand"><img src="../images/rr-mark.png" alt="" width="40" height="39">Retention Rules</p>
+
+    <div data-view="invoice" hidden>
+      <h1>Pay your invoice</h1>
+      <p class="amount" data-amount></p>
+      <h2>What you are paying for</h2>
+      <div data-lines></div>
+      <dl class="rows" data-rows></dl>
+      <dl class="rows total" data-total-row><div><dt>Invoice total</dt><dd data-total></dd></div></dl>
+      <p class="note" data-tax-note hidden>If tax applies where you live, the payment form adds it to the total before you pay.</p>
+    </div>
+
+    <div data-view="loading">
+      <h1>Pay your invoice</h1>
+      <p>Your invoice details are loading now.</p>
+    </div>
+
+    <div data-view="message" hidden>
+      <h1 data-message-title></h1>
+      <p data-message-text></p>
+      <p data-message-link hidden><a class="btn" href="#">Try again</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="payment" aria-label="Payment" data-payment>
+  <div class="col">
+    <div class="secure">
+      <h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout</h2>
+      <p>Whop processes your payment over an encrypted connection, so Retention Rules never sees your card number.</p>
+    </div>
+    <div class="form" data-form></div>
+    <div class="fine">
+      <h2>Results may vary</h2>
+      <p>This payment covers marketing services, not a promised result. Every business is different, so your results depend on your list, your offer, your market and your timing. What worked in the past may not work the same way again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Client reviews" data-proof>
+  <div class="col">
+    <h2>What clients say about working with us</h2>
+    <figure>
+      <blockquote>&ldquo;Muddassir has been a key player in crafting some of passion.io's most impactful marketing campaigns. Whether it was the high-stakes urgency of our Black Friday email launch or the carefully timed sequences for our AI Coach waitlist, he consistently produced copy that impressed our marketing team.&rdquo;</blockquote>
+      <figcaption><b>Matthias Bellmann</b>Founder, Passion.io. LinkedIn recommendation</figcaption>
+    </figure>
+    <figure>
+      <blockquote>&ldquo;HIRE HIM! Muddassir is one of the most intelligent and strategic humans I've ever worked with. He goes above and beyond to see his clients succeed.&rdquo;</blockquote>
+      <figcaption><b>Upwork client</b>Email and funnel project in ConvertKit</figcaption>
+    </figure>
+    <div class="help">
+      <h2>Have a question before you pay?</h2>
+      <p>Reply to the message this link came in, and Muddassir will answer you there.</p>
+    </div>
+    <p class="legal">&copy; 2026 Abdurrub LLC. Retention Rules is a business of Abdurrub LLC.</p>
+  </div>
+</section>
+
+</main>
+
+<noscript><p class="sample-bar">Please turn on JavaScript in your browser to see your invoice and pay.</p></noscript>
+<script src="../js/pay-a.js" defer></script>
+</body>
+</html>

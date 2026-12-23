@@ -105,7 +105,7 @@
      Whop does not let us restyle three things: the "Billing details" label,
      the hint text inside empty fields and Whop's own legal lines. */
   var LABEL = { color: "#000000", fontSize: "17px", fontWeight: "600", lineHeight: "1.5" };
-  var INPUT = { color: "#000000", fontSize: "17px", minHeight: "56px", borderRadius: "10px", borderColor: "#7f9a94" };
+  var INPUT = { color: "#000000", fontSize: "17px", minHeight: "56px", borderRadius: "10px", borderColor: "#8c9196" };
   var SMALL = { color: "#000000", fontSize: "16px", lineHeight: "1.6" };
   var HIDE = { display: "none" };
   var LOOK = {
@@ -115,20 +115,20 @@
       "whop-CheckoutItem": HIDE,
       "whop-CheckoutItemHeadline": HIDE,
       "whop-CheckoutItemDescription": HIDE,
-      "whop-CheckoutDetails": { marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", marginBottom: "16px", border: "1px solid #d8e8e4", borderRadius: "12px" },
+      "whop-CheckoutDetails": { boxShadow: "inset 0 0 0 400px #f3fbfa", marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", marginBottom: "16px", border: "1px solid #cdeeea", borderRadius: "12px" },
       "whop-CheckoutTotal": { color: "#000000", fontSize: "32px", fontWeight: "700" },
       "whop-CheckoutPriceContext": SMALL,
-      "whop-CheckoutPayButton": { backgroundColor: "#0f766e", color: "#ffffff", fontSize: "20px", fontWeight: "600", minHeight: "60px", borderRadius: "10px" },
+      "whop-CheckoutPayButton": { backgroundColor: "#17b8a6", boxShadow: "inset 0 -36px 32px -12px rgba(15, 118, 110, 0.75), inset 0 8px 8px -6px #1fc9b6", color: "#ffffff", fontSize: "22px", fontWeight: "700", minHeight: "60px", borderRadius: "10px", textShadow: "0 1px 2px rgba(0, 60, 54, 0.45)" },
       "whop-EmailLabel": LABEL,
       "whop-EmailInput": INPUT,
       "whop-CardLabel": LABEL,
-      "whop-CardFieldInput": { borderColor: "#7f9a94" },
+      "whop-CardFieldInput": { borderColor: "#8c9196" },
       "whop-PaymentBillingBlock": { color: "#000000" },
-      "whop-AddressGroup": { borderColor: "#7f9a94" },
+      "whop-AddressGroup": { borderColor: "#8c9196" },
       "whop-AddressFieldLabel": LABEL,
       "whop-AddressFieldInput": { color: "#000000", fontSize: "17px" },
       "whop-AddressFieldSelect": { color: "#000000", fontSize: "17px" },
-      "whop-AddressManualEntry": { color: "#0f766e", fontSize: "16px" },
+      "whop-AddressManualEntry": { color: "#000000", fontSize: "16px" },
       "whop-PaymentFieldLabel": LABEL,
       "whop-PaymentFieldInput": INPUT,
       "whop-PaymentMethodLabel": LABEL,
@@ -138,7 +138,7 @@
       "whop-CheckoutRequirementInput": INPUT,
       "whop-CheckoutTerms": SMALL,
       "whop-CheckoutTermsAccept": SMALL,
-      "whop-CheckoutPolicyLink": { color: "#0f766e" }
+      "whop-CheckoutPolicyLink": { color: "#000000" }
     }
   };
 
