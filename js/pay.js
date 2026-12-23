@@ -76,23 +76,28 @@
     if ((v.billing_type || v.plan_type) === "renewal" && v.formatted_price) rows.append(row("Billing", v.formatted_price));
     $("[data-amount]").textContent = total;
     $("[data-total]").textContent = total;
+    $("[data-total-row]").hidden = !rows.children.length; // the big amount says it all when there is nothing to add up
     $("[data-tax-note]").hidden = !(v.collect_tax && v.tax_type === "exclusive");
     show("invoice");
     return total;
   }
 
+  /* A drawing of Whop's form for previews. It takes no input and sends nothing. */
   function sampleForm(total) {
     $("[data-sample-bar]").hidden = false;
-    var box = $("[data-form]");
-    box.innerHTML =
-      '<div class="mock"><p class="mock-tag">Whop\'s live payment form loads in this space on a client\'s invoice.</p>' +
-      '<div class="mock-field"><b>Email address</b><span>client@example.com</span></div>' +
-      '<div class="mock-field"><b>Card number</b><span>1234 1234 1234 1234</span></div>' +
-      '<div class="mock-pair"><div class="mock-field"><b>Expiry date</b><span>MM / YY</span></div>' +
-      '<div class="mock-field"><b>Security code</b><span>CVC</span></div></div>' +
-      '<div class="mock-field"><b>Country</b><span>United States</span></div>' +
-      '<p class="mock-pay" data-mock-pay></p></div>';
-    $("[data-mock-pay]").textContent = "Pay " + total;
+    $("[data-form]").innerHTML =
+      '<div class="mock">' +
+      '<div class="mock-total"><b data-mock-total></b><span>One-time payment.</span></div>' +
+      '<div class="mock-field"><b>Email</b><span class="mock-in">you@example.com</span></div>' +
+      '<div class="mock-card">' +
+      '<p class="mock-way on">Card</p>' +
+      '<div class="mock-field"><b>Card information</b><div class="mock-group"><span>1234 1234 1234 1234</span><div><span>MM / YY</span><span>CVC</span></div></div></div>' +
+      '<div class="mock-field"><small>Billing details</small><div class="mock-group"><span>Full name</span><span class="set">United States</span><span>Address</span></div></div>' +
+      '<p class="mock-way">ACH</p><p class="mock-way">Bank Wire</p></div>' +
+      '<p class="mock-agree">I agree to all terms and conditions.</p>' +
+      '<p class="mock-pay">Pay</p>' +
+      '<p class="mock-legal">Whop\'s own legal lines and its logo sit here.</p></div>';
+    $("[data-mock-total]").textContent = total;
   }
 
   /* Whop's form runs in its own frame, so it is styled through these names.
@@ -110,7 +115,7 @@
       "whop-CheckoutItem": HIDE,
       "whop-CheckoutItemHeadline": HIDE,
       "whop-CheckoutItemDescription": HIDE,
-      "whop-CheckoutDetails": { marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", border: "1px solid #d8e8e4", borderRadius: "12px" },
+      "whop-CheckoutDetails": { marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", marginBottom: "16px", border: "1px solid #d8e8e4", borderRadius: "12px" },
       "whop-CheckoutTotal": { color: "#000000", fontSize: "32px", fontWeight: "700" },
       "whop-CheckoutPriceContext": SMALL,
       "whop-CheckoutPayButton": { backgroundColor: "#0f766e", color: "#ffffff", fontSize: "20px", fontWeight: "600", minHeight: "60px", borderRadius: "10px" },
@@ -161,7 +166,7 @@
     document.head.append(s);
   }
 
-  if (params.get("sample") === "1") {
+  if (params.get("sample") === "1" || document.body.hasAttribute("data-sample")) {
     sampleForm(invoice(SAMPLE));
     return;
   }

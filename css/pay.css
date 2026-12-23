@@ -81,14 +81,29 @@ a { color: var(--teal); }
 .btn:hover { background: var(--teal-dark); }
 a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 
-/* Sample form, only shown on /pay/?sample=1 */
-.mock { display: grid; gap: 24px; margin: 0 20px; }
-.mock-tag { padding: 16px; border: 2px dashed var(--teal); border-radius: 10px; font-weight: 600; }
+/* Drawing of Whop's form, only shown on /pay/?sample=1 */
+.mock { display: grid; gap: 32px; margin: 0 20px; }
+.mock-total { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-align: center; }
+.mock-total b { display: block; font-size: 32px; line-height: 1.3; }
 .mock-field { display: grid; gap: 8px; }
-.mock-field b { font-weight: 600; }
-.mock-field span { display: block; min-height: 56px; padding: 14px 16px; border: 1px solid #7f9a94; border-radius: 10px; }
-.mock-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.mock-pay { min-height: 60px; padding: 14px; border-radius: 10px; background: var(--teal); color: #fff; font-size: 20px; font-weight: 600; text-align: center; }
+.mock-field b, .mock-way { font-size: 17px; font-weight: 600; }
+.mock-field small { color: #646464; font-size: 14px; font-weight: 500; }
+.mock-in, .mock-group { border: 1px solid #7f9a94; border-radius: 10px; background: #fff; color: #8a8a8a; font-size: 17px; }
+.mock-in { padding: 14px 12px; }
+.mock-group { overflow: hidden; }
+.mock-group span { display: block; padding: 8px 12px; }
+.mock-group > * + * { border-top: 1px solid var(--line); }
+.mock-group div { display: grid; grid-template-columns: 1fr 1fr; }
+.mock-group div span + span { border-left: 1px solid var(--line); }
+.mock-group .set { color: #000; }
+.mock-card { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.mock-way { display: flex; align-items: center; gap: 12px; }
+.mock-way::before { content: ""; width: 18px; height: 18px; border: 1px solid #8a8a8a; border-radius: 50%; }
+.mock-way.on::before { border: 6px solid #000; }
+.mock-agree { display: flex; align-items: center; gap: 8px; margin-bottom: -16px; font-size: 16px; }
+.mock-agree::before { content: ""; flex: none; width: 16px; height: 16px; border: 1px solid #8a8a8a; border-radius: 4px; }
+.mock-pay { padding: 14px; border-radius: 10px; background: var(--teal); color: #fff; font-size: 20px; font-weight: 600; text-align: center; }
+.mock-legal { margin-top: -16px; color: #646464; font-size: 14px; text-align: center; }
 
 /* Message view: no form to show */
 body.is-message .page { grid-template-columns: 1fr; grid-template-areas: "summary" "proof"; }
