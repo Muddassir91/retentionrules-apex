@@ -96,30 +96,22 @@
   }
 
   /* Whop's form runs in its own frame, so it is styled through these names.
-     Whop's own summary is hidden except the live total, which includes any tax. */
+     Whop's own summary is hidden except the live total, which includes any tax.
+     Whop does not let us restyle three things: the "Billing details" label,
+     the hint text inside empty fields and Whop's own legal lines. */
   var LABEL = { color: "#000000", fontSize: "17px", fontWeight: "600", lineHeight: "1.5" };
   var INPUT = { color: "#000000", fontSize: "17px", minHeight: "56px", borderRadius: "10px", borderColor: "#7f9a94" };
   var SMALL = { color: "#000000", fontSize: "16px", lineHeight: "1.6" };
   var HIDE = { display: "none" };
   var LOOK = {
     theme: { appearance: "light", accentColor: "teal", grayColor: "gray" },
-    variables: (function () {
-      var v = {};
-      ["slate", "gray", "mauve", "sage", "olive", "sand"].forEach(function (g) {
-        ["9", "10", "11", "12", "a9", "a10", "a11", "a12"].forEach(function (n) { v["--" + g + "-" + n] = "#000000"; });
-      });
-      ["--color-text", "--color-text-secondary", "--color-text-tertiary", "--text-secondary", "--text-tertiary", "--text-muted",
-       "--muted-foreground", "--color-muted-foreground", "--whop-text-secondary", "--color-gray-11", "--color-gray-10", "--color-gray-a11", "--color-gray-a10", "--color-gray-a9", "--color-gray-9"].forEach(function (n) { v[n] = "#000000"; });
-      return v;
-    })(),
     classes: {
       "whop-CheckoutSummaryHead": HIDE,
       "whop-CheckoutItem": HIDE,
       "whop-CheckoutItemHeadline": HIDE,
       "whop-CheckoutItemDescription": HIDE,
-      "whop-CheckoutDetails": { backgroundColor: "#ffffff", paddingTop: "0px", paddingBottom: "24px" },
-      "whop-CheckoutPrice": { display: "flex", flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center", width: "100%" },
-      "whop-CheckoutTotal": { color: "#000000", fontSize: "24px", fontWeight: "700" },
+      "whop-CheckoutDetails": { marginLeft: "20px", marginRight: "20px", paddingTop: "24px", paddingBottom: "24px", border: "1px solid #d8e8e4", borderRadius: "12px" },
+      "whop-CheckoutTotal": { color: "#000000", fontSize: "32px", fontWeight: "700" },
       "whop-CheckoutPriceContext": SMALL,
       "whop-CheckoutPayButton": { backgroundColor: "#0f766e", color: "#ffffff", fontSize: "20px", fontWeight: "600", minHeight: "60px", borderRadius: "10px" },
       "whop-EmailLabel": LABEL,
