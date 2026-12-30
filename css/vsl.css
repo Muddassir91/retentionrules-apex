@@ -1,0 +1,14 @@
+/* Sales video under the hero subheader, with one red button right below it.
+   Used by /new100/ and /coaches/. Only this button is red (his word, Dec 31, 2026). */
+.vsl { width: 100%; max-width: 900px; margin: 36px auto 0; }
+.vsl-box { position: relative; border-radius: 16px; overflow: hidden; background: #101817; box-shadow: 0 20px 50px rgba(16, 24, 23, 0.16); }
+.vsl video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #101817; }
+.vsl-play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.vsl-play span { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: clamp(60px, 11vw, 96px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 3px solid #fff; border-radius: 50%; background: #d0161b; box-shadow: 0 10px 30px rgba(16, 24, 23, 0.35); }
+.vsl-play svg { width: 42%; margin-left: 8%; fill: #fff; }
+.vsl-play:hover span { background: #a81216; }
+.vsl-play:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+.vsl-play[hidden] { display: none; }
+.vsl a.btn { margin-top: 24px; min-height: 60px; padding: 0 32px; border-color: #d0161b; background: #d0161b; color: #fff; font-size: 19px; box-shadow: 0 12px 28px rgba(208, 22, 27, 0.24); }
+.vsl a.btn:hover { border-color: #a81216; background: #a81216; color: #fff; }
+@media (max-width: 700px) { .vsl { margin-top: 26px; } .vsl-box { border-radius: 12px; } .vsl a.btn { width: 100%; margin-top: 18px; } }

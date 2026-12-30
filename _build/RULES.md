@@ -47,7 +47,7 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 - A cold-traffic sales page for coaches and experts with 5,000+ subscribers and a program that already sells. He asked for it to look professional for cold traffic and not like a SaaS page.
 - Order: promise hero with a real result card, logos, problem letter, money math band, offer with retainer comparison, value stack, how it runs, proof, myths, reviews, risk reversal promise, founder, fit, FAQ, two choice close. Taken from his "Landing Page - Travel Coaches" doc and the classic long-form sales page order.
 - The header shows only the logo and the call button on this page, so cold visitors have no exits. Phones get a fixed call button at the bottom.
-- Every button books a call on the coach calendar. No video slot until the VSL exists.
+- Every button books a call on the coach calendar. The VSL sits under the subheader (see "Sales videos").
 - Styles live in css/coaches.css, scoped to body.page-coaches, so no other page changes.
 
 ## Client concept pages (added December 18, 2026)
@@ -65,3 +65,8 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 
 ## Contracts (his rule, Dec 20, 2026)
 - Never write "no contract" or anything like it on any page, email or script. There is always a contract. Saying "no retainer", "no lock-in after the project" or "one promo at a time" is fine.
+
+## Sales videos (his word, December 31, 2026)
+- /new100/ and /coaches/ open with header, subheader, the VSL, then one red button with white text right below the video. The other buttons stay teal.
+- Files: video/vsl-new100.mp4 and video/vsl-coaches.mp4 with a still each. Styles in css/vsl.css, one-tap play in js/vsl.js. Nothing loads before the tap, and it never plays by itself.
+- To swap a video, use a new file name, so nobody sees the old one from their browser's memory.
