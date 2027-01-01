@@ -68,5 +68,5 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 
 ## Sales videos (his word, December 31, 2026)
 - /new100/ and /coaches/ open with header, subheader, the VSL, then one red button with white text right below the video. The other buttons stay teal.
-- Files: video/vsl-new100.mp4 and video/vsl-coaches.mp4 with a still each. Styles in css/vsl.css, one-tap play in js/vsl.js. Nothing loads before the tap, and it never plays by itself.
+- Files: video/vsl-new100-v2.mp4 and video/vsl-coaches-v2.mp4 with a still each. Styles in css/vsl.css, one-tap play in js/vsl.js. Nothing loads before the tap, and it never plays by itself.
 - To swap a video, use a new file name, so nobody sees the old one from their browser's memory.

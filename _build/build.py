@@ -609,7 +609,7 @@ def c_hero():
             '<p class="pill">For coaches and experts with a social audience, 5,000+ email subscribers and a program that already sells</p>'
             '<h1>Add <em>$20,000 in new sales</em> in your business in 10&nbsp;days. Zero upfront cost, no&nbsp;retainers.</h1>'
             '<p class="sub">Get the same strategies that generated $4M for coaches and creators. Everything done for you.</p>'
-            '<div class="vsl"><div class="vsl-box"><video controls playsinline preload="none" width="1280" height="720" poster="/video/vsl-coaches.jpg" src="/video/vsl-coaches.mp4" aria-label="A five-minute video on adding $20,000 in new sales to your business"></video><button type="button" class="vsl-play" aria-label="Play the video with sound" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19l16-9.5z"/></svg></span></button></div>'
+            '<div class="vsl"><div class="vsl-box"><video controls playsinline preload="none" width="1280" height="720" poster="/video/vsl-coaches-v2.jpg" src="/video/vsl-coaches-v2.mp4" aria-label="A four-minute video on adding $20,000 in new sales to your business"></video><button type="button" class="vsl-play" aria-label="Play the video with sound" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19l16-9.5z"/></svg></span></button></div>'
             f'{c_btn()}</div>'
             '<ul class="ticks"><li>If the promo makes no sales, you owe nothing</li><li>One promo at a time, and you choose after each one whether to run another</li><li>Your only job is reading the emails</li><li>$1.25M+ made from promo emails</li></ul>'
             f'</div>{card}</div></div></section>')
