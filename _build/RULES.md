@@ -70,3 +70,10 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 - /new100/ and /coaches/ open with header, subheader, the VSL, then one red button with white text right below the video. The other buttons stay teal.
 - Files: video/vsl-new100-v2.mp4 and video/vsl-coaches-v2.mp4 with a still each. Styles in css/vsl.css, one-tap play in js/vsl.js. Nothing loads before the tap, and it never plays by itself.
 - To swap a video, use a new file name, so nobody sees the old one from their browser's memory.
+
+## Call form (added January 1, 2027)
+- /coaches/call/ asks four questions one at a time, then name, email and website, and sends everyone to the coach calendar whatever they answer. He asked for it so he can judge each lead before the call.
+- It is noindex and stays out of the nav and sitemap. The coaches buttons go to it only once he has looked at it and said yes.
+- Questions and answers sit in the JSON block in coaches/call/index.html. Styles in css/lead-form.css, behaviour in js/lead-form.js, both made to be reused: another page needs only its own copy of that HTML file with its own questions. A question with a "good" list counts toward the Quality column.
+- Answers land in his private Google Sheet "Call Form Leads" through a Google Form that only receives them. Keep that form published and don't rename or delete its questions.
+- All text on it is black on white or mint, never grey.
