@@ -28,7 +28,7 @@
     steps.forEach((x, i) => { x.hidden = i !== n; x.classList.toggle('backward', back); });
     const p = n >= done ? 100 : Math.round((n + 0.35) / total * 100);
     $('fill').style.width = p + '%'; $('bar').setAttribute('aria-valuenow', p);
-    $('count').textContent = n >= done ? 'All done' : n === last ? 'Last step' : 'Question ' + (n + 1) + ' of ' + total;
+    $('count').textContent = n >= done ? 'All done' : n === last ? 'Last step' : 'Question ' + (n + 1) + ' of ' + last;
     $('back').hidden = n === 0 || n >= done; $('keys').hidden = n >= last || !C.questions[n].options;
     scrollTo(0, 0); if (focus) steps[n].querySelector('h1').focus({ preventScroll: true });
   };

@@ -72,10 +72,11 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 - To swap a video, use a new file name, so nobody sees the old one from their browser's memory.
 
 ## Call form (added January 1, 2027)
-- /coaches/call/ asks four questions one at a time, then name, email and website, and sends everyone to the coach calendar whatever they answer. He asked for it so he can judge each lead before the call.
+- /coaches/call/ asks three questions one at a time, then name, email and website, and sends everyone to the coach calendar whatever they answer. He asked for it so he can judge each lead before the call.
 - It is noindex and stays out of the nav and sitemap. Every button on /coaches/ opens it since January 2, 2027, when he said the form is good. The coaches case study still opens the calendar.
 - Questions and answers sit in the JSON block in coaches/call/index.html. Styles in css/lead-form.css, behaviour in js/lead-form.js, both made to be reused: another page needs only its own copy of that HTML file with its own questions. A question with a "good" list counts toward the Quality column.
 - Answers land in his private Google Sheet "COE - Qualification Form Sheet" through a Google Form that only receives them. Keep that form published and don't rename or delete its questions.
 - All text on it is black on white or mint, never grey.
+- Every form has exactly 3 questions, then the last page with contact details (his word, January 2, 2027).
 - Each page has its own questions, its own Google Form and its own Sheet, never shared (his word, January 2, 2027). The Sheets are named "COE - Qualification Form Sheet", "New100 - Qualification Form Sheet" and "Flows - Qualification Form Sheet".
-- /new100/call/ asks the six questions from /new100/#qualify as they stand, and marks quality by that quiz's own rules. It is noindex and not linked until he says yes. The flows one is at flows.retentionrules.com/call/, with its own copy of the js and css.
+- /new100/call/ asks three of the six questions from /new100/#qualify as they stand (program price, clients with results, monthly ad budget), and marks quality by that quiz's own rules for them. It is noindex and not linked until he says yes. The flows one is at flows.retentionrules.com/call/, with its own copy of the js and css.
