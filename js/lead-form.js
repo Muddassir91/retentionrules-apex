@@ -50,7 +50,9 @@
     return n + ' of ' + f.length + ' ' + (n === f.length ? 'strong fit' : n === f.length - 1 ? 'close' : 'weak fit');
   };
   const from = () => {
-    const q = new URLSearchParams(location.search);
+    // The ad tags sit on the page whose button brought them here, so look there when this address has none.
+    let q = new URLSearchParams(location.search);
+    try { const r = new URL(document.referrer); if (!q.has('utm_source') && r.host === location.host) q = r.searchParams; } catch (e) {}
     return ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map((k) => (q.get(k) || '').slice(0, 100)).filter(Boolean).join(' / ');
   };
   const send = async (v) => {

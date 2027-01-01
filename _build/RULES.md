@@ -47,7 +47,7 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 - A cold-traffic sales page for coaches and experts with 5,000+ subscribers and a program that already sells. He asked for it to look professional for cold traffic and not like a SaaS page.
 - Order: promise hero with a real result card, logos, problem letter, money math band, offer with retainer comparison, value stack, how it runs, proof, myths, reviews, risk reversal promise, founder, fit, FAQ, two choice close. Taken from his "Landing Page - Travel Coaches" doc and the classic long-form sales page order.
 - The header shows only the logo and the call button on this page, so cold visitors have no exits. Phones get a fixed call button at the bottom.
-- Every button books a call on the coach calendar. The VSL sits under the subheader (see "Sales videos").
+- Every button opens the call form at /coaches/call/, which ends on the coach calendar. The VSL sits under the subheader (see "Sales videos").
 - Styles live in css/coaches.css, scoped to body.page-coaches, so no other page changes.
 
 ## Client concept pages (added December 18, 2026)
@@ -73,7 +73,7 @@ Done November 7, 2026. One gap: the www DNS record points to GitHub and http://w
 
 ## Call form (added January 1, 2027)
 - /coaches/call/ asks four questions one at a time, then name, email and website, and sends everyone to the coach calendar whatever they answer. He asked for it so he can judge each lead before the call.
-- It is noindex and stays out of the nav and sitemap. The coaches buttons go to it only once he has looked at it and said yes.
+- It is noindex and stays out of the nav and sitemap. Every button on /coaches/ opens it since January 2, 2027, when he said the form is good. The coaches case study still opens the calendar.
 - Questions and answers sit in the JSON block in coaches/call/index.html. Styles in css/lead-form.css, behaviour in js/lead-form.js, both made to be reused: another page needs only its own copy of that HTML file with its own questions. A question with a "good" list counts toward the Quality column.
-- Answers land in his private Google Sheet "Call Form Leads" through a Google Form that only receives them. Keep that form published and don't rename or delete its questions.
+- Answers land in his private Google Sheet "Coaches - Call Form Leads" through a Google Form that only receives them. Keep that form published and don't rename or delete its questions.
 - All text on it is black on white or mint, never grey.

@@ -16,6 +16,8 @@ FLOWS = "https://flows.retentionrules.com/"
 LETTERS = "https://letters.retentionrules.com/"
 BOOK = "https://calendar.app.google/LEcHPfT7csau1WCQ7"
 BOOK_COACH = "https://calendar.app.google/AQSuMFqLSSZbnqQTA"
+# The coaches page's buttons open the call form, which ends on BOOK_COACH (his word, January 2, 2027).
+COACH_FORM = "/coaches/call/"
 FK_TOOL = ROOT.parent / "Content-Master/tools/fk_grade.py"
 
 
@@ -588,7 +590,7 @@ CTA_COACH = "Book a free promo call"
 
 
 def c_btn(label=CTA_COACH):
-    return btn(label, BOOK_COACH)
+    return btn(label, COACH_FORM)
 
 
 def c_sec(body, cls="", id=""):
@@ -1004,7 +1006,7 @@ NOT_FOUND = hero(
 PAGES = {
     "/": ("Retention Rules", "Most growth comes from the customers you already have. Retention Rules helps businesses at $250K to $1M a year earn more from the leads and customers they already paid for.", HOME, None),
     "/saas/": ("Retention for SaaS", "Retention Rules finds where your SaaS users drop off and writes the emails that bring them back. Within 48 hours, you get a list of 3 to 5 places you are losing money.", SAAS, BOOK),
-    "/coaches/": ("Post-paid Promo Campaigns for Coaches", "For coaches with 5,000+ email subscribers: turn your audience and email list into consistent revenue with a Post-paid Promo Campaign, and only pay from what it sells.", COACHES, BOOK_COACH),
+    "/coaches/": ("Post-paid Promo Campaigns for Coaches", "For coaches with 5,000+ email subscribers: turn your audience and email list into consistent revenue with a Post-paid Promo Campaign, and only pay from what it sells.", COACHES, COACH_FORM),
     "/case-studies/": ("Case Studies", "SaaS, ecommerce and coaching case studies from Retention Rules, with the numbers and the screens behind them.", CASES, None),
     "/case-studies/saas/": ("Passion.io Case Study", "How Passion.io took revenue per lead from $13 to $27 on the same traffic, with $2,442,707 in email revenue.", CASE_SAAS, BOOK),
     "/case-studies/webinar/": ("Webinar Follow Up Case Study", "How webinar follow up emails brought in $1,115,407 at Passion.io.", CASE_WEBINAR, BOOK),
